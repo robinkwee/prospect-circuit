@@ -44,6 +44,15 @@ test("the Redstar campaign pairs BeatRoute with distribution buyers", () => {
   assert.doesNotMatch(buildDemo("hvac", segments.hvac)[0].draft, /Redstar|BeatRoute/);
 });
 
+test("selected decision-makers control sample roles and outreach", () => {
+  const roles = ["Sales Director", "Head of Distribution"];
+  const input = { ...segments.redstar, roles };
+  const leads = buildDemo("redstar", input);
+  assert.deepEqual(leads.map((lead) => lead.role), ["Sales Director", "Head of Distribution", "Sales Director"]);
+  assert.ok(leads.every((lead) => lead.draft.includes(lead.role)));
+  assert.throws(() => buildDemo("redstar", { ...input, roles: [] }), /at least one decision-maker/);
+});
+
 test("an interested buyer must book, attend and qualify in order", () => {
   let [lead] = buildDemo("hvac", segments.hvac);
   for (const stage of ["contacted", "interested", "booked", "attended", "qualified"]) {

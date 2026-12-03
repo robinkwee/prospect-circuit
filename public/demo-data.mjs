@@ -2,6 +2,7 @@ export const segments = {
   hvac: {
     market: "Metro Manila",
     role: "Operations Manager",
+    recommendedRoles: ["Operations Manager", "Owner", "Service Manager", "General Manager"],
     offer: "Free 15-minute Leak Audit to find one follow-up gap and a first fix.",
     leads: [
       { id: "hvac-1", company: "Northline Cooling", channel: "Email", fit: 96, signal: "Offers recurring care plans across several branches.", question: "How do you flag customers who are due for their next service?", contact: "operations@northline.example.test", source: "Sample company services page" },
@@ -12,6 +13,7 @@ export const segments = {
   pest: {
     market: "Metro Manila",
     role: "Owner",
+    recommendedRoles: ["Owner", "Operations Manager", "Service Manager", "General Manager"],
     offer: "Free 15-minute Leak Audit to review the handoff from inspection to quote.",
     leads: [
       { id: "pest-1", company: "Fieldmark Pest Services", channel: "Email", fit: 96, signal: "Offers inspections and recurring treatment for commercial sites.", question: "What happens after a coordinator receives an inspection report?", contact: "team@fieldmark.example.test", source: "Sample company commercial services page" },
@@ -22,6 +24,7 @@ export const segments = {
   agency: {
     market: "Southeast Asia",
     role: "Managing Director",
+    recommendedRoles: ["Managing Director", "Founder", "Head of Sales", "Head of Business Development"],
     offer: "Free 20-minute pipeline review to identify a first improvement.",
     leads: [
       { id: "agency-1", company: "Commonline Studio", channel: "Email", fit: 95, signal: "Offers retainers for B2B brand and demand programs.", question: "How do you decide who follows up on an open retainer proposal?", contact: "team@commonline.example.test", source: "Sample company retainers page" },
@@ -32,6 +35,7 @@ export const segments = {
   redstar: {
     market: "Philippines",
     role: "Head of Sales Operations",
+    recommendedRoles: ["Head of Sales Operations", "Route-to-Market Director", "General Manager", "Sales Director", "Head of Distribution", "Commercial Director", "National Field Sales Manager"],
     offer: "A 20-minute sales and distribution workflow review with Redstar to map rep visits, distributor orders, and outlet coverage, and assess where BeatRoute could help.",
     seller: "Redstar Asia Solutions",
     qualificationNote: "Attended and qualified. The buyer owns the sales workflow, confirmed a distribution problem, and agreed on a next step.",
@@ -82,17 +86,19 @@ export function advanceLead(lead) {
 export function buildDemo(segment, input) {
   const preset = segments[segment];
   if (!preset) throw new Error("Choose an industry.");
-  const role = input.role.trim();
+  const roles = [...new Set((input.roles ?? [input.role ?? ""]).map((role) => role.trim()).filter(Boolean))];
   const market = input.market.trim();
   const offer = input.offer.trim();
-  if (!role || !market || !offer) throw new Error("Fill in the market, decision-maker, and offer.");
+  if (!roles.length || !market || !offer) throw new Error("Fill in the market and offer, and choose at least one decision-maker.");
   const sourceKey = input.contactSource ?? "website";
   if (!Object.hasOwn(sampleSources, sourceKey)) throw new Error("Choose a sample data source.");
   const contactSource = sampleSources[sourceKey];
 
   const responses = ["interested", "optedOut", "noReply"];
   return preset.leads.map((lead, index) => {
-    const buyerRole = lead.buyerRole && role === preset.role ? lead.buyerRole : role;
+    const preferredRole = roles.includes(lead.buyerRole) ? lead.buyerRole : null;
+    const useLegacyPreset = !input.roles && roles[0] === preset.role && lead.buyerRole;
+    const buyerRole = useLegacyPreset || preferredRole || roles[index % roles.length];
     const introduction = preset.seller ? `Introduce yourself and ${preset.seller}. ` : "";
     return {
       ...lead, role: buyerRole, market, contactSource,

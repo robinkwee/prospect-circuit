@@ -24,9 +24,10 @@ function node(tag, text, style) {
 
 function inputs() {
   if (!form.reportValidity()) return null;
+  const roles = [...new FormData(form).getAll("buyer-role"), el("role").value];
   return buildDemo(el("segment").value, {
     market: el("market").value,
-    role: el("role").value,
+    roles,
     offer: el("offer").value,
     contactSource: el("source").value,
   });
@@ -134,7 +135,17 @@ function applyPreset(segment) {
   const preset = segments[segment];
   el("market").value = preset.market;
   el("offer").value = preset.offer;
-  el("role").value = preset.role;
+  el("role").value = "";
+  el("recommended-roles").replaceChildren(...preset.recommendedRoles.map((role, index) => {
+    const label = node("label", "", "role-option");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "buyer-role";
+    checkbox.value = role;
+    checkbox.checked = index < (segment === "redstar" ? 3 : 1);
+    label.append(checkbox, document.createTextNode(role));
+    return label;
+  }));
 }
 el("segment").addEventListener("change", (event) => applyPreset(event.target.value));
 function runPreview() {
@@ -235,8 +246,7 @@ if (redstarPilot) {
   el("demo-heading").textContent = "BeatRoute sample campaign";
   el("demo-intro").textContent = "Target sales and distribution leaders. Try a first touch, reply, and qualified discovery meeting.";
   el("segment").replaceChildren(new Option("FMCG manufacturers and distributors", "redstar"));
-  applyPreset("redstar");
 }
 
-const segment = el("segment").value;
-render(buildDemo(segment, segments[segment]), "Sample buyers", "Sample results ready");
+applyPreset(el("segment").value);
+render(inputs(), "Sample buyers", "Sample results ready");
