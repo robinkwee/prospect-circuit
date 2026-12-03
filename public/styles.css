@@ -28,7 +28,7 @@ nav a:hover,.footer a:hover{color:var(--blue)}
 .small{min-height:38px;padding:.45rem .75rem;font-size:.88rem}.full{width:100%}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:clamp(2rem,7vw,7rem);align-items:center;padding-block:72px 62px}
 .eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:#3550a2;font-size:.78rem;font-weight:800;letter-spacing:.105em}
-.eyebrow>span{width:8px;height:8px;border-radius:50%;background:#496af0}
+.eyebrow>span[aria-hidden="true"]{flex:0 0 8px;height:8px;border-radius:50%;background:#496af0}
 h1,h2,h3{font-family:'Manrope',system-ui,sans-serif;line-height:1.12;letter-spacing:-.044em;margin:0}
 h1{font-size:clamp(3rem,6.2vw,5.65rem);font-weight:800;line-height:1.02}
 h1 em{font-style:normal;color:#2b4bc8}
@@ -49,6 +49,7 @@ h1 em{font-style:normal;color:#2b4bc8}
 .section{padding-block:32px 46px;scroll-margin-top:15px}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:1.1rem;margin-bottom:24px}
 .section-heading p:last-child:not(.eyebrow){max-width:345px;margin:0;color:var(--muted)}
+.pilot-scope{margin:0 0 1rem;padding:.7rem .9rem;background:var(--soft);border-radius:9px;color:#294176}
 h2{font-size:clamp(1.85rem,3.8vw,2.8rem);font-weight:800}
 h3{font-size:1.3rem;font-weight:800}
 .demo-grid{display:grid;grid-template-columns:minmax(245px,.75fr) minmax(0,1.85fr);gap:18px;align-items:start}

@@ -33,6 +33,17 @@ test("provider previews preserve fictional routes and carry source labels into e
   assert.throws(() => buildDemo("pest", { ...segments.pest, contactSource: "constructor" }), /sample data source/);
 });
 
+test("the Redstar campaign pairs BeatRoute with distribution buyers", () => {
+  const leads = buildDemo("redstar", segments.redstar);
+  assert.deepEqual(leads.map((lead) => lead.role), [
+    "Head of Sales Operations", "General Manager", "Route-to-Market Director",
+  ]);
+  assert.ok(leads.every((lead) => lead.market === "Philippines" && /BeatRoute/.test(lead.draft)));
+  assert.match(leads[0].draft, /distributor orders.*outlet coverage/);
+  assert.equal(buildDemo("redstar", { ...segments.redstar, role: "Commercial Director" })[1].role, "Commercial Director");
+  assert.doesNotMatch(buildDemo("hvac", segments.hvac)[0].draft, /Redstar|BeatRoute/);
+});
+
 test("an interested buyer must book, attend and qualify in order", () => {
   let [lead] = buildDemo("hvac", segments.hvac);
   for (const stage of ["contacted", "interested", "booked", "attended", "qualified"]) {

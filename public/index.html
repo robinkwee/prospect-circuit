@@ -18,10 +18,11 @@
   <main id="home">
     <section class="hero shell" aria-labelledby="hero-heading">
       <div>
-        <p class="eyebrow"><span></span> AUTOMATED B2B LEAD GENERATION</p>
-        <h1 id="hero-heading">Find your next<br><em>sales conversation.</em></h1>
-        <p class="lede">Turn an ideal customer profile into buyer research, relevant outreach, and meetings your team can qualify.</p>
-        <a class="button primary" href="#demo">Try a sample campaign</a>
+        <p class="eyebrow"><span aria-hidden="true"></span> <span id="hero-category">AUTOMATED B2B LEAD GENERATION</span></p>
+        <h1 id="hero-heading">Find your next<br><em id="hero-emphasis">sales conversation.</em></h1>
+        <p class="lede" id="hero-copy">Turn an ideal customer profile into buyer research, relevant outreach, and meetings your team can qualify.</p>
+        <a class="button primary" id="hero-cta" href="#demo">Try a sample campaign</a>
+        <p class="hero-note" id="redstar-source" hidden>A proposed campaign with fictional accounts. <a href="https://redstar.com.ph/beatroute/">Redstar’s BeatRoute offering</a> · <a href="/#demo">General demo</a></p>
         <p class="hero-note">No account or card needed.</p>
       </div>
       <aside class="hero-card" aria-label="Sample campaign workflow">
@@ -35,13 +36,14 @@
     </section>
 
     <section id="demo" class="shell section" aria-labelledby="demo-heading">
-      <div class="section-heading"><h2 id="demo-heading">Run a sample campaign</h2><p>Try the workflow from outreach review to a qualified meeting.</p></div>
+      <div class="section-heading"><h2 id="demo-heading">Run a sample campaign</h2><p id="demo-intro">Try the workflow from outreach review to a qualified meeting.</p></div>
+      <p class="pilot-scope" id="pilot-scope" hidden><strong>Proposed pilot.</strong> Review 25 net-new accounts, exclude current customers and open opportunities, and measure qualified meetings attended.</p>
       <div class="demo-grid">
         <form class="card config" id="campaign-form">
           <h3>Customer profile</h3>
           <label for="segment">Industry</label><select id="segment" name="segment"><option value="hvac">HVAC service businesses</option><option value="pest">Pest control businesses</option><option value="agency">B2B agencies</option></select>
           <label for="market">Target market</label><input id="market" name="market" value="Metro Manila" maxlength="60" required>
-          <label for="role">Decision-maker</label><input id="role" name="role" value="Operations Manager" maxlength="70" required>
+          <label for="role">Target decision-maker</label><input id="role" name="role" value="Operations Manager" maxlength="70" required>
           <label for="source">Sample data source</label><select id="source" name="source"><option value="website">Company websites</option><option value="apollo">Apollo preview</option><option value="lusha">Lusha preview</option></select>
           <label for="offer">Meeting offer</label><textarea id="offer" name="offer" rows="3" maxlength="220" required>Free 15-minute Leak Audit to find one follow-up gap and a first fix.</textarea>
           <button class="button primary full" type="submit">Run demo campaign</button>
@@ -88,7 +90,7 @@
     </section>
 
     <section id="credits" class="shell section credits" aria-labelledby="credits-heading">
-      <div class="section-heading"><div><p class="eyebrow"><span></span> PREPAID WORKSPACE</p><h2 id="credits-heading">Top up when you need leads</h2></div><p>Live campaigns will require sign-in and a credit balance. Try that flow with sample credits.</p></div>
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true"></span> PREPAID WORKSPACE</p><h2 id="credits-heading">Top up when you need leads</h2></div><p>Live campaigns will require sign-in and a credit balance. Try that flow with sample credits.</p></div>
       <div class="feature-grid">
         <article class="card feature pack"><h3>Starter</h3><p><strong>₱499</strong> for 25 credits</p><button class="button outline" type="button" data-pack="25">Preview top-up</button></article>
         <article class="card feature pack"><h3>Growth</h3><p><strong>₱1,490</strong> for 100 credits</p><button class="button outline" type="button" data-pack="100">Preview top-up</button></article>

@@ -8,6 +8,7 @@ const workspace = el("workspace-dialog");
 const status = el("run-status");
 const flowAction = el("flow-action");
 const flowSteps = document.querySelectorAll(".flow-steps li");
+const redstarPilot = location.pathname.replace(/\/$/, "") === "/redstar";
 let wallet = { signedIn: false, credits: 0 };
 let pack = 25;
 let activeDraft = "";
@@ -65,7 +66,7 @@ function renderJourney() {
   const lead = selectedLead();
   const stage = stages[lead.stage];
   el("flow-company").textContent = lead.company;
-  el("flow-note").textContent = stage.note;
+  el("flow-note").textContent = lead.stage === "qualified" && lead.qualificationNote ? lead.qualificationNote : stage.note;
   flowAction.hidden = !stage.action;
   flowAction.textContent = stage.action ?? "";
   el("review-draft").hidden = lead.stage === "draft";
@@ -129,12 +130,13 @@ function openWallet(choice = 25) {
   workspace.showModal();
 }
 
-el("segment").addEventListener("change", (event) => {
-  const preset = segments[event.target.value];
+function applyPreset(segment) {
+  const preset = segments[segment];
   el("market").value = preset.market;
   el("offer").value = preset.offer;
   el("role").value = preset.role;
-});
+}
+el("segment").addEventListener("change", (event) => applyPreset(event.target.value));
 function runPreview() {
   try {
     const result = inputs();
@@ -181,7 +183,7 @@ el("export").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([toCsv(leads)], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "prospectcircuit-demo.csv";
+  link.download = redstarPilot ? "prospectcircuit-redstar-sample.csv" : "prospectcircuit-demo.csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   status.textContent = "Sample CSV downloaded";
@@ -221,4 +223,19 @@ el("mock-run").addEventListener("click", () => {
     showWallet(error.message);
   }
 });
-render(buildDemo("hvac", segments.hvac), "Sample buyers", "Sample results ready");
+if (redstarPilot) {
+  document.title = "ProspectCircuit · Proposed Redstar pilot";
+  el("hero-category").textContent = "PROPOSED PILOT FOR REDSTAR ASIA SOLUTIONS";
+  el("hero-emphasis").textContent = "BeatRoute opportunity.";
+  el("hero-copy").textContent = "Find Philippine FMCG manufacturers and distributors with field sales teams, then turn relevant outreach into qualified discovery meetings.";
+  el("hero-cta").textContent = "Try the BeatRoute campaign";
+  el("redstar-source").hidden = false;
+  el("pilot-scope").hidden = false;
+  el("demo-heading").textContent = "BeatRoute sample campaign";
+  el("demo-intro").textContent = "Target sales and distribution leaders. Try a first touch, reply, and qualified discovery meeting.";
+  el("segment").replaceChildren(new Option("FMCG manufacturers and distributors", "redstar"));
+  applyPreset("redstar");
+}
+
+const segment = el("segment").value;
+render(buildDemo(segment, segments[segment]), "Sample buyers", "Sample results ready");

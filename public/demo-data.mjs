@@ -29,6 +29,18 @@ export const segments = {
       { id: "agency-3", company: "Brightspan Growth", channel: "Email", fit: 85, signal: "Works with B2B clients across several industries.", question: "Which early handoff is hardest to keep visible across your accounts?", contact: "hello@brightspan.example.test", source: "Sample company capabilities page" },
     ],
   },
+  redstar: {
+    market: "Philippines",
+    role: "Head of Sales Operations",
+    offer: "A 20-minute sales and distribution workflow review with Redstar to map rep visits, distributor orders, and outlet coverage, and assess where BeatRoute could help.",
+    seller: "Redstar Asia Solutions",
+    qualificationNote: "Attended and qualified. The buyer owns the sales workflow, confirmed a distribution problem, and agreed on a next step.",
+    leads: [
+      { id: "redstar-1", company: "Amihan Food Brands", buyerRole: "Head of Sales Operations", channel: "Email", fit: 96, signal: "Lists regional distributors and is expanding its field sales team.", question: "How do your sales team and distributors see which outlets were visited and which orders are still open?", contact: "salesops@amihan-foods.example.test", source: "Sample distributor network and careers pages" },
+      { id: "redstar-2", company: "Northbay Consumer Distribution", buyerRole: "General Manager", channel: "Call", fit: 92, signal: "Supplies independent retailers across Luzon through route-based delivery.", question: "Can your team see outlet coverage and unfulfilled orders by route before the next visit?", contact: "+1 202-555-0144", source: "Sample service area and company pages" },
+      { id: "redstar-3", company: "Pulo Home & Personal Care", buyerRole: "Route-to-Market Director", channel: "Email", fit: 88, signal: "Lists grocery and independent retail channels and is adding distributor partners.", question: "When a distributor adds new outlets, how does your team verify coverage and orders against the rollout plan?", contact: "trade@pulo-home.example.test", source: "Sample retail channel and partner pages" },
+    ],
+  },
 };
 
 export const packs = { 25: 499, 100: 1490, 300: 3990 };
@@ -77,15 +89,20 @@ export function buildDemo(segment, input) {
   const contactSource = sampleSources[sourceKey];
 
   const responses = ["interested", "optedOut", "noReply"];
-  return preset.leads.map((lead, index) => ({
-    ...lead, role, market, contactSource,
-    stage: "draft",
-    sampleResponse: responses[index],
-    subject: "A question about your follow-up workflow",
-    draft: lead.channel === "Call"
-      ? `Ask the office for the ${role}. Mention this company signal: ${lead.signal}\n\n${lead.question}\n\nIf they’re interested, offer the following meeting: ${offer}\n\nConfirm who would own the next step and record any request to stop.`
-      : `Hi ${lead.company} team,\n\nCould you point me to your ${role}? ${lead.signal}\n\n${lead.question}\n\nIf you’d like to compare notes, here’s the offer: ${offer}\n\nWould an initial meeting be useful? If you’d prefer no follow-up, just reply stop.`,
-  }));
+  return preset.leads.map((lead, index) => {
+    const buyerRole = lead.buyerRole && role === preset.role ? lead.buyerRole : role;
+    const introduction = preset.seller ? `Introduce yourself and ${preset.seller}. ` : "";
+    return {
+      ...lead, role: buyerRole, market, contactSource,
+      stage: "draft",
+      sampleResponse: responses[index],
+      qualificationNote: preset.qualificationNote,
+      subject: preset.seller ? "A question about retail sales and distribution" : "A question about your follow-up workflow",
+      draft: lead.channel === "Call"
+        ? `Ask the office for the ${buyerRole}. ${introduction}Mention this company signal: ${lead.signal}\n\n${lead.question}\n\nIf they’re interested, offer the following meeting: ${offer}\n\nConfirm who would own the next step and record any request to stop.`
+        : `Hi ${lead.company} team,\n\nCould you point me to your ${buyerRole}? ${lead.signal}\n\n${lead.question}\n\nIf you’d like to compare notes, here’s the offer: ${offer}\n\nWould an initial meeting be useful? If you’d prefer no follow-up, just reply stop.`,
+    };
+  });
 }
 
 export function spendCredits(wallet, count) {
