@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildDemo, segments, spendCredits, toCsv } from "../public/demo-data.mjs";
+import { advanceLead, buildDemo, segments, spendCredits, toCsv } from "../public/demo-data.mjs";
 
 test("each segment has three fictional, traceable results", () => {
   for (const [name, preset] of Object.entries(segments)) {
@@ -23,4 +23,28 @@ test("CSV protects user-supplied formula prefixes", () => {
   const leads = buildDemo("pest", { ...segments.pest, role: "=SUM(1,2)" });
   assert.match(toCsv(leads), /"'=SUM\(1,2\)"/);
   assert.throws(() => buildDemo("pest", { ...segments.pest, role: "  " }), /Fill in/);
+});
+
+test("an interested buyer must book, attend and qualify in order", () => {
+  let [lead] = buildDemo("hvac", segments.hvac);
+  for (const stage of ["contacted", "interested", "booked", "attended", "qualified"]) {
+    lead = advanceLead(lead);
+    assert.equal(lead.stage, stage);
+    assert.match(toCsv([lead]), stage === "qualified" ? /,"Yes"$/ : /,"No"$/);
+  }
+  assert.equal(advanceLead(lead), lead);
+});
+
+test("an opt-out ends outreach and no reply permits one follow-up", () => {
+  const [, optedOut, silent] = buildDemo("hvac", segments.hvac);
+  const suppressed = advanceLead(advanceLead(optedOut));
+  assert.equal(suppressed.stage, "optedOut");
+  assert.equal(advanceLead(suppressed), suppressed);
+
+  let lead = silent;
+  for (const stage of ["contacted", "noReply", "followedUp", "closed"]) {
+    lead = advanceLead(lead);
+    assert.equal(lead.stage, stage);
+  }
+  assert.equal(advanceLead(lead), lead);
 });

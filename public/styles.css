@@ -75,7 +75,6 @@ td:first-child{font-weight:700}
 .results .footnote{margin:11px 0 0}
 .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .feature{padding:21px}
-.feature-label{display:block;font-size:.88rem;color:#2c49a0;font-weight:700;margin-bottom:.45rem}
 .feature p{color:var(--muted);margin:.7rem 0 0}
 .pack strong{font:800 2rem 'Manrope',system-ui,sans-serif;color:var(--ink)}
 .pack .button{margin-top:1rem}
@@ -95,6 +94,19 @@ dialog h2{font-size:1.85rem;margin-right:24px}
 
 .status-chip{white-space:normal}
 .results-top>div{min-width:0}
+.node::after{content:"";width:10px;height:10px;border:2px solid currentColor;border-radius:50%}
+.lead-flow{margin-bottom:16px;padding:12px 14px;border:1px solid #dce5fa;border-radius:12px;background:#f7f9ff}
+.flow-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 .85rem;padding:0;text-align:center}
+.flow-steps li{padding:4px 2px;border-radius:5px;color:var(--muted);background:#eaf0fa;font-size:.78rem;font-weight:700}
+.flow-steps li.step-done{background:#e0f3e9;color:#145139}
+.flow-steps [aria-current="step"]{background:#2949d0;color:#fff}
+.flow-body{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.flow-actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.flow-summary{flex:1 1 220px}
+.flow-summary h4{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:1rem}
+.flow-summary p{margin:.2rem 0 0;color:var(--muted);font-size:.88rem}
+.buyer-button{text-align:left;white-space:normal}
+.selected-buyer{background:#f5f8ff}
 @media(max-width:620px){
   .nav{gap:.5rem}
   .nav .brand{font-size:1rem;gap:8px}

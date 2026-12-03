@@ -11,7 +11,7 @@
 <body>
   <header class="shell nav">
     <a class="brand" href="#home" aria-label="ProspectCircuit home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>ProspectCircuit</a>
-    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#workflow">How it works</a><a href="#credits">Credits</a></nav>
+    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#credits">Credits</a></nav>
     <button class="button outline" id="workspace-link" type="button">Sign in</button>
   </header>
 
@@ -20,22 +20,22 @@
       <div>
         <p class="eyebrow"><span></span> AUTOMATED B2B LEAD GENERATION</p>
         <h1 id="hero-heading">Find your next<br><em>sales conversation.</em></h1>
-        <p class="lede">Describe your ideal customer. Your sales agent finds the right people, shows why they fit, and prepares the first touch.</p>
-        <a class="button primary" href="#demo">Try the live demo</a>
-        <p class="hero-note">No account or card needed for the demo.</p>
+        <p class="lede">Turn an ideal customer profile into buyer research, relevant outreach, and meetings your team can qualify.</p>
+        <a class="button primary" href="#demo">Try a sample campaign</a>
+        <p class="hero-note">No account or card needed.</p>
       </div>
       <aside class="hero-card" aria-label="Sample campaign workflow">
         <div class="panel-title"><span class="panel-dot"></span> CAMPAIGN WORKFLOW <span class="sample-pill">Sample</span></div>
         <ol class="circuit">
-          <li><span class="node node-a">01</span><div><strong>Target an ideal customer</strong><span>Industry, market, role and offer</span></div></li>
-          <li><span class="node node-b">02</span><div><strong>Find the right buyers</strong><span>Company fit and contact evidence</span></div></li>
-          <li><span class="node node-c">03</span><div><strong>Start the conversation</strong><span>Email drafts, call briefs and a meeting invite</span></div></li>
+          <li><span class="node node-a" aria-hidden="true"></span><div><strong>Find buyers</strong><span>Company fit, roles and sources</span></div></li>
+          <li><span class="node node-b" aria-hidden="true"></span><div><strong>Engage</strong><span>Approved outreach and reply handling</span></div></li>
+          <li><span class="node node-c" aria-hidden="true"></span><div><strong>Book meetings</strong><span>Attendance and qualification</span></div></li>
         </ol>
       </aside>
     </section>
 
     <section id="demo" class="shell section" aria-labelledby="demo-heading">
-      <div class="section-heading"><div><p class="eyebrow"><span></span> INTERACTIVE DEMO</p><h2 id="demo-heading">Run a sample campaign</h2></div><p>Explore fictional leads and see the outreach your sales agent would prepare.</p></div>
+      <div class="section-heading"><h2 id="demo-heading">Run a sample campaign</h2><p>Try the workflow from outreach review to a qualified meeting.</p></div>
       <div class="demo-grid">
         <form class="card config" id="campaign-form">
           <h3>Customer profile</h3>
@@ -51,21 +51,27 @@
             <button type="button" class="button outline small" id="export">Export CSV</button>
           </div>
           <div id="metrics" class="metrics" aria-label="Sample campaign counts"></div>
+          <section class="lead-flow" aria-labelledby="flow-company">
+            <ol class="flow-steps" aria-label="Buyer journey">
+              <li>Review</li><li>Outreach</li><li>Response</li><li>Meeting</li>
+            </ol>
+            <div class="flow-body">
+              <div class="flow-summary" aria-live="polite" aria-atomic="true">
+                <h4 id="flow-company" tabindex="-1"></h4>
+                <p id="flow-note"></p>
+              </div>
+              <div class="flow-actions">
+                <button class="link-button" type="button" id="review-draft" hidden>View draft</button>
+                <button class="button primary small" type="button" id="flow-action">Review outreach</button>
+              </div>
+            </div>
+          </section>
           <div class="table-scroll"><table aria-describedby="table-note">
-            <thead><tr><th scope="col">Company</th><th scope="col">Buyer role</th><th scope="col">Channel</th><th scope="col">Fit</th><th scope="col">Review</th></tr></thead>
+            <thead><tr><th scope="col">Company</th><th scope="col">Buyer role</th><th scope="col">Channel</th><th scope="col">Fit</th><th scope="col">Stage</th></tr></thead>
             <tbody id="lead-rows"></tbody>
           </table></div>
-          <p class="footnote" id="table-note">Sample companies, routes, and scores are fictional. No messages go out.</p>
+          <p class="footnote" id="table-note">Select another company to try a different response. All activity is simulated.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="workflow" class="shell section" aria-labelledby="workflow-heading">
-      <div class="section-heading"><div><p class="eyebrow"><span></span> WORKFLOW</p><h2 id="workflow-heading">From profile to meeting</h2></div></div>
-      <div class="feature-grid">
-        <article class="card feature"><span class="feature-label">Research</span><h3>See why a buyer fits</h3><p>Review the company signal, decision-maker, contact route and their sources.</p></article>
-        <article class="card feature"><span class="feature-label">Outreach</span><h3>Start with a relevant offer</h3><p>Review a first-touch email or call brief and hand off the buyer list to your team.</p></article>
-        <article class="card feature"><span class="feature-label">Meetings</span><h3>Measure who shows up</h3><p>Track replies, booked meetings, attendance and qualification.</p></article>
       </div>
     </section>
 
@@ -85,7 +91,7 @@
   <dialog id="detail-dialog" aria-labelledby="detail-title">
     <form method="dialog"><button class="close" aria-label="Close prospect details">×</button></form>
     <p class="eyebrow">SAMPLE PROSPECT</p><h2 id="detail-title"></h2><div id="detail-content"></div>
-    <div class="dialog-actions"><button class="button outline" id="copy-draft" type="button">Copy draft</button><span id="copy-state" role="status"></span></div>
+    <div class="dialog-actions"><button class="button primary" id="approve-outreach" type="button">Approve sample outreach</button><button class="button outline" id="copy-draft" type="button">Copy draft</button><span id="copy-state" role="status"></span></div>
   </dialog>
 
   <dialog id="workspace-dialog" aria-labelledby="workspace-title">

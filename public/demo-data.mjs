@@ -33,6 +33,33 @@ export const segments = {
 
 export const packs = { 25: 499, 100: 1490, 300: 3990 };
 
+export const stages = {
+  draft: { label: "Draft ready", step: 0, action: "Review outreach", note: "Check the source, buyer and first touch." },
+  contacted: { label: "First touch", step: 1, action: "Simulate response", note: "Sample outreach approved and recorded." },
+  interested: { label: "Interested", step: 2, action: "Book sample meeting", note: "“Yes, I’d be happy to discuss this.” Follow-ups paused." },
+  optedOut: { label: "Opted out", step: 2, note: "“Please remove us from your list.” The business route is suppressed." },
+  noReply: { label: "No reply", step: 2, action: "Simulate one follow-up", note: "No response after three simulated days." },
+  followedUp: { label: "Follow-up sent", step: 2, action: "Close sample sequence", note: "One follow-up recorded. No further touches are scheduled." },
+  closed: { label: "Closed", step: 2, note: "No response. Sample sequence ended." },
+  booked: { label: "Booked", step: 3, action: "Mark attended", note: "Sample calendar booking confirmed for Tuesday at 10:30 AM." },
+  attended: { label: "Attended", step: 3, action: "Mark qualified", note: "The buyer attended. Confirm fit before counting it as qualified." },
+  qualified: { label: "Qualified", step: 3, note: "Attended and qualified. The buyer owns the workflow and confirmed a relevant need." },
+};
+
+const nextStage = {
+  draft: "contacted",
+  interested: "booked",
+  noReply: "followedUp",
+  followedUp: "closed",
+  booked: "attended",
+  attended: "qualified",
+};
+
+export function advanceLead(lead) {
+  const stage = lead.stage === "contacted" ? lead.sampleResponse : nextStage[lead.stage];
+  return stage ? { ...lead, stage } : lead;
+}
+
 export function buildDemo(segment, input) {
   const preset = segments[segment];
   if (!preset) throw new Error("Choose an industry.");
@@ -41,8 +68,11 @@ export function buildDemo(segment, input) {
   const offer = input.offer.trim();
   if (!role || !market || !offer) throw new Error("Fill in the market, decision-maker, and offer.");
 
-  return preset.leads.map((lead) => ({
+  const responses = ["interested", "optedOut", "noReply"];
+  return preset.leads.map((lead, index) => ({
     ...lead, role, market,
+    stage: "draft",
+    sampleResponse: responses[index],
     subject: "A question about your follow-up workflow",
     draft: lead.channel === "Call"
       ? `Ask the office for the ${role}. Mention this company signal: ${lead.signal}\n\n${lead.question}\n\nIf they’re interested, offer the following meeting: ${offer}\n\nConfirm who would own the next step and record any request to stop.`
@@ -64,7 +94,7 @@ function csvCell(value) {
 }
 
 export function toCsv(leads) {
-  const fields = ["Company", "Buyer role", "Market", "Channel", "Sample contact", "Fit", "Fit signal", "Sample source", "Outreach draft"];
-  const rows = leads.map((lead) => [lead.company, lead.role, lead.market, lead.channel, lead.contact, lead.fit, lead.signal, lead.source, lead.draft]);
+  const fields = ["Company", "Buyer role", "Market", "Channel", "Sample contact", "Fit", "Fit signal", "Sample source", "Outreach draft", "Sample stage", "Qualified meeting attended"];
+  const rows = leads.map((lead) => [lead.company, lead.role, lead.market, lead.channel, lead.contact, lead.fit, lead.signal, lead.source, lead.draft, stages[lead.stage].label, lead.stage === "qualified" ? "Yes" : "No"]);
   return [fields, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
 }

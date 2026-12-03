@@ -1,4 +1,4 @@
-import { buildDemo, packs, segments, spendCredits, toCsv } from "./demo-data.mjs";
+import { advanceLead, buildDemo, packs, segments, spendCredits, stages, toCsv } from "./demo-data.mjs";
 
 const el = (id) => document.getElementById(id);
 const form = el("campaign-form");
@@ -6,10 +6,13 @@ const rows = el("lead-rows");
 const detail = el("detail-dialog");
 const workspace = el("workspace-dialog");
 const status = el("run-status");
+const flowAction = el("flow-action");
+const flowSteps = document.querySelectorAll(".flow-steps li");
 let wallet = { signedIn: false, credits: 0 };
 let pack = 25;
 let activeDraft = "";
 let leads = [];
+let selectedId = "";
 
 function node(tag, text, style) {
   const item = document.createElement(tag);
@@ -40,36 +43,71 @@ function showLead(lead) {
   );
   if (lead.channel === "Email") content.append(node("p", lead.subject, "detail-meta"));
   content.append(node("p", lead.draft, "draft"));
+  el("approve-outreach").hidden = lead.stage !== "draft";
   detail.showModal();
 }
 
 function render(result, heading, note) {
   leads = result;
+  selectedId = result[0].id;
   el("results-heading").textContent = heading;
   status.textContent = note;
+  renderJourney();
+}
+
+function selectedLead() {
+  return leads.find((lead) => lead.id === selectedId);
+}
+
+function renderJourney() {
+  const lead = selectedLead();
+  const stage = stages[lead.stage];
+  el("flow-company").textContent = lead.company;
+  el("flow-note").textContent = stage.note;
+  flowAction.hidden = !stage.action;
+  flowAction.textContent = stage.action ?? "";
+  el("review-draft").hidden = lead.stage === "draft";
+  flowSteps.forEach((step, index) => {
+    step.classList.toggle("step-done", index < stage.step);
+    if (index === stage.step) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+  });
+
   const counts = [
-    [result.length, "Sample prospects"],
-    [result.filter((lead) => lead.channel === "Email").length, "Email drafts"],
-    [result.filter((lead) => lead.channel === "Call").length, "Call briefs"],
+    [leads.filter((entry) => entry.stage !== "draft").length, "Contacted"],
+    [leads.filter((entry) => stages[entry.stage].step === 3).length, "Meetings booked"],
+    [leads.filter((entry) => entry.stage === "qualified").length, "Qualified attended"],
   ];
   el("metrics").replaceChildren(...counts.map(([count, label]) => {
     const metric = node("div", "", "metric");
     metric.append(node("strong", String(count)), document.createTextNode(label));
     return metric;
   }));
-  rows.replaceChildren(...result.map((lead) => {
+  rows.replaceChildren(...leads.map((lead) => {
     const row = document.createElement("tr");
+    const company = document.createElement("td");
+    const button = node("button", lead.company, "link-button buyer-button");
+    button.id = `buyer-${lead.id}`;
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(lead.id === selectedId));
+    button.addEventListener("click", () => {
+      selectedId = lead.id;
+      renderJourney();
+      el(button.id).focus({ preventScroll: true });
+    });
+    company.append(button);
     const channel = document.createElement("td");
     channel.append(node("span", lead.channel, "chip"));
-    const action = document.createElement("td");
-    const button = node("button", "View draft", "link-button");
-    button.type = "button";
-    button.setAttribute("aria-label", `View draft for ${lead.company}`);
-    button.addEventListener("click", () => showLead(lead));
-    action.append(button);
-    row.append(node("td", lead.company), node("td", lead.role), channel, node("td", `${lead.fit}%`, "fit"), action);
+    row.classList.toggle("selected-buyer", lead.id === selectedId);
+    row.append(company, node("td", lead.role), channel, node("td", `${lead.fit}%`, "fit"), node("td", stages[lead.stage].label));
     return row;
   }));
+}
+
+function advanceSelected() {
+  leads = leads.map((lead) => lead.id === selectedId ? advanceLead(lead) : lead);
+  renderJourney();
+  (flowAction.hidden ? el("flow-company") : flowAction).focus({ preventScroll: true });
 }
 
 function showWallet(message = "") {
@@ -99,7 +137,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   try {
     const result = inputs();
-    if (result) render(result, `Sample buyers · ${result[0].market}`, "Demo run complete");
+    if (result) render(result, `Sample buyers · ${result[0].market}`, "Sample buyers ready");
   } catch (error) {
     status.textContent = error.message;
   }
@@ -111,6 +149,17 @@ el("copy-draft").addEventListener("click", async () => {
   } catch {
     el("copy-state").textContent = "Select the draft text to copy it.";
   }
+});
+flowAction.addEventListener("click", () => {
+  const lead = selectedLead();
+  if (lead.stage === "draft") showLead(lead);
+  else advanceSelected();
+});
+el("review-draft").addEventListener("click", () => showLead(selectedLead()));
+el("approve-outreach").addEventListener("click", () => {
+  if (selectedLead().stage !== "draft") return;
+  detail.close();
+  advanceSelected();
 });
 el("export").addEventListener("click", () => {
   if (!leads.length) return;
@@ -150,7 +199,7 @@ el("mock-run").addEventListener("click", () => {
     wallet = spendCredits(wallet, result.length);
     showWallet();
     workspace.close();
-    render(result, `Sample buyers · ${result[0].market}`, `Demo run complete · ${wallet.credits} test credits left`);
+    render(result, `Sample buyers · ${result[0].market}`, `Sample buyers ready · ${wallet.credits} test credits left`);
     el("demo").scrollIntoView();
     el("export").focus({ preventScroll: true });
   } catch (error) {

@@ -6,11 +6,13 @@ ProspectCircuit is an automated B2B sales agent for small teams that know whom t
 
 11x Alice validates the end-to-end AI sales-development workflow. Its Growth plan starts at $36,000 a year, billed annually, with up to 2,000 new prospects a month. Pro and Enterprise are custom. Clay is an alternative for teams willing to assemble their research and outreach workflow. The initial ProspectCircuit hypothesis is that owners want a small prepaid batch, an evidence trail per lead, and a clear path from first contact to qualified attendance. A public demo lets them evaluate the workflow before buying. [11x pricing](https://www.11x.ai/products/alice/pricing) · [Clay pricing](https://www.clay.com/pricing)
 
+Alice runs live prospect research, multichannel sequences, reply handling and calendar booking. ProspectCircuit’s demo lets a visitor follow the same sales stages with one sample campaign and see three outcomes. An interested buyer can book, attend and qualify. An opt-out ends the sequence. No response allows one follow-up before closing. The paid roadmap starts with evidence review and a supervised first touch. Live replies and calendar reconciliation follow once the pilot is verified. [Alice workflow](https://docs.11x.ai/alice/overview)
+
 ## Customer journey
 
 | Step | Customer experience | Acceptance condition |
 | --- | --- | --- |
-| Try the demo | Pick a sample industry, edit the buyer profile and offer, inspect drafts, export CSV and simulate a top-up. | Available without an account. Uses fictional data. No external searches, messages or payments. |
+| Try the demo | Pick a sample industry, edit the buyer profile and offer, approve a draft, simulate buyer responses and qualify an attended meeting. Export the current results or simulate a top-up. | Available without an account. Uses fictional data. No external searches, messages or payments. |
 | Create a workspace | Sign in with an email link or Google, name the workspace and choose a market. The owner can add teammates later. | Server checks session and workspace membership on every private read and write. |
 | Configure a campaign | Enter geography, company size and type, exclusions, buyer roles, offer, booking destination and language. Set contact limits. | Server validates inputs and shows the maximum credit cost and permitted source options. |
 | Top up | Choose a pack, complete hosted checkout and get a receipt and wallet balance. | Grant credits only after verified payment. Closing checkout, duplicate events and failed payments do not change balance. |

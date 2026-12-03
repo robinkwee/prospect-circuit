@@ -1,6 +1,6 @@
 # ProspectCircuit
 
-ProspectCircuit is an automated B2B sales agent concept for small teams. Enter an ideal customer profile and offer, review sample prospects and draft outreach, and simulate signing in, topping up and running a prepaid batch. The demo uses fictional companies and contact routes.
+ProspectCircuit is an automated B2B sales agent concept for small teams. Try a campaign from customer profile through first touch, reply handling, booking, attendance and qualification. Select different buyers to see interest, an opt-out or no response. Export the campaign as CSV, or simulate signing in and running it with prepaid credits. All campaign activity uses fictional sample data.
 
 ## Run locally
 
