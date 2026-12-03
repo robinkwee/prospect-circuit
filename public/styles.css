@@ -92,3 +92,12 @@ dialog h2{font-size:1.85rem;margin-right:24px}
 @media(max-width:860px){.shell{width:calc(100% - 36px)}.hero{gap:2rem;padding-block:45px 34px}.hero-card{padding:18px}.demo-grid{grid-template-columns:minmax(0,1fr)}.config{max-width:none}nav{gap:1rem}}
 @media(max-width:620px){.shell{width:calc(100% - 28px)}.nav{min-height:64px}.nav nav{display:none}.hero,.feature-grid{grid-template-columns:minmax(0,1fr)}.hero{padding-block:38px 18px}.hero-card{max-width:440px}.section-heading{display:block}.section-heading p:last-child:not(.eyebrow){margin-top:.65rem}.config,.results,.feature{padding:16px}.footer{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.status-chip{white-space:normal}
+.results-top>div{min-width:0}
+@media(max-width:620px){
+  .nav{gap:.5rem}
+  .nav .brand{font-size:1rem;gap:8px}
+  .nav .button{min-width:0;padding-inline:.7rem;text-align:center}
+  .results-top{flex-wrap:wrap}
+}
