@@ -8,6 +8,25 @@ ProspectCircuit is an automated B2B sales agent for small teams that know whom t
 
 Alice runs live prospect research, multichannel sequences, reply handling and calendar booking. ProspectCircuit’s demo lets a visitor follow the same sales stages with one sample campaign and see three outcomes. An interested buyer can book, attend and qualify. An opt-out ends the sequence. No response allows one follow-up before closing. The paid roadmap starts with evidence review and a supervised first touch. Live replies and calendar reconciliation follow once the pilot is verified. [Alice workflow](https://docs.11x.ai/alice/overview)
 
+### Integration gaps and build order
+
+| Priority | What Alice has live | What ProspectCircuit should ship |
+| --- | --- | --- |
+| Pilot | Connected inbox, real calendar availability and bi-directional CRM sync with ownership checks | Connect a permitted business inbox, Cal.com or Google Calendar, and Google Sheets. Read active company ownership before any outreach. Record reply, opt-out and calendar outcomes in the same campaign. |
+| Next | Contact data, live buying signals, automated research and monitored sequences | Add one licensed enrichment source, measure Metro Manila coverage and cost, and add mailbox health, follow-up timing, and stop conditions. Integrate HubSpot when the first customer needs continuous CRM sync. |
+| Later | LinkedIn, consented phone, SMS and WhatsApp, alongside email | Keep LinkedIn as a manual task until authorized access is available. Add other channels only after the pilot shows they solve a buyer or operator need. |
+
+[11x integrations](https://docs.11x.ai/integrations) · [Alice workflow](https://docs.11x.ai/alice/overview)
+
+| Proposed connection | Boundary for the paid product |
+| --- | --- |
+| Apollo | Search first, enrich only reviewed matches, and record the provider ID, date and acquisition cost. Product integration needs Apollo authorization. A customer-facing data product or resale may require a separate agreement. [Apollo API terms](https://www.apollo.io/terms/api) |
+| Lusha | Evaluate the API as a second enrichment source for accounts with missing routes. Confirm written permission to embed or expose Lusha data before using it in the commercial app. [Lusha API and licensing](https://www.lusha.com/lusha-api/) |
+| LinkedIn Sales Navigator | Store manually verified role evidence and source links in the pilot. Microsoft documents partner-gated Sales Navigator API access and says it is not currently accepting new partners. [Sales Navigator developer access](https://learn.microsoft.com/en-us/linkedin/sales/) |
+| Floworks | Evaluate Alisha as an optional third-party execution service. Its materials describe CRM integration. Confirm a supported API or CRM handoff and how replies, opt-outs and meetings reconcile before treating it as a connector. [Floworks Alisha](https://www.floworks.ai/product/alisha) · [Floworks plans](https://www.floworks.ai/pricing) |
+
+The public demo uses synthetic fixtures for its Apollo and Lusha previews. Keep provider-specific data and usage permissions attached to each paid record, including what can be exported to Sheets or shared with another tenant.
+
 ## Customer journey
 
 | Step | Customer experience | Acceptance condition |

@@ -25,6 +25,14 @@ test("CSV protects user-supplied formula prefixes", () => {
   assert.throws(() => buildDemo("pest", { ...segments.pest, role: "  " }), /Fill in/);
 });
 
+test("provider previews preserve fictional routes and carry source labels into exports", () => {
+  const leads = buildDemo("pest", { ...segments.pest, contactSource: "lusha" });
+  assert.equal(leads[0].contactSource, "Lusha preview");
+  assert.equal(leads[0].contact, segments.pest.leads[0].contact);
+  assert.match(toCsv(leads), /"Lusha preview"/);
+  assert.throws(() => buildDemo("pest", { ...segments.pest, contactSource: "constructor" }), /sample data source/);
+});
+
 test("an interested buyer must book, attend and qualify in order", () => {
   let [lead] = buildDemo("hvac", segments.hvac);
   for (const stage of ["contacted", "interested", "booked", "attended", "qualified"]) {

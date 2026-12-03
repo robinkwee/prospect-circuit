@@ -107,9 +107,16 @@ dialog h2{font-size:1.85rem;margin-right:24px}
 .flow-summary p{margin:.2rem 0 0;color:var(--muted);font-size:.88rem}
 .buyer-button{text-align:left;white-space:normal}
 .selected-buyer{background:#f5f8ff}
+.connection-list{list-style:none;padding:0;margin:0}
+.connection-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:15px 20px}
+.connection-list li+li{border-top:1px solid var(--line)}
+.connection-list h3{font-size:1rem;letter-spacing:-.02em}
+.connection-list p{margin:.25rem 0 0;color:var(--muted);font-size:.91rem}
+.connection-list .button{flex:none}
 @media(max-width:620px){
   .nav{gap:.5rem}
   .nav .brand{font-size:1rem;gap:8px}
   .nav .button{min-width:0;padding-inline:.7rem;text-align:center}
   .results-top{flex-wrap:wrap}
+  .connection-list li{align-items:flex-start;flex-direction:column;gap:.65rem;padding:13px 16px}
 }

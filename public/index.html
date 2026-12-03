@@ -11,7 +11,7 @@
 <body>
   <header class="shell nav">
     <a class="brand" href="#home" aria-label="ProspectCircuit home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>ProspectCircuit</a>
-    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#credits">Credits</a></nav>
+    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#connections">Connections</a><a href="#credits">Credits</a></nav>
     <button class="button outline" id="workspace-link" type="button">Sign in</button>
   </header>
 
@@ -42,6 +42,7 @@
           <label for="segment">Industry</label><select id="segment" name="segment"><option value="hvac">HVAC service businesses</option><option value="pest">Pest control businesses</option><option value="agency">B2B agencies</option></select>
           <label for="market">Target market</label><input id="market" name="market" value="Metro Manila" maxlength="60" required>
           <label for="role">Decision-maker</label><input id="role" name="role" value="Operations Manager" maxlength="70" required>
+          <label for="source">Sample data source</label><select id="source" name="source"><option value="website">Company websites</option><option value="apollo">Apollo preview</option><option value="lusha">Lusha preview</option></select>
           <label for="offer">Meeting offer</label><textarea id="offer" name="offer" rows="3" maxlength="220" required>Free 15-minute Leak Audit to find one follow-up gap and a first fix.</textarea>
           <button class="button primary full" type="submit">Run demo campaign</button>
         </form>
@@ -73,6 +74,17 @@
           <p class="footnote" id="table-note">Select another company to try a different response. All activity is simulated.</p>
         </div>
       </div>
+    </section>
+
+    <section id="connections" class="shell section" aria-labelledby="connections-heading">
+      <div class="section-heading"><h2 id="connections-heading">Connections</h2><p>The public demo uses sample data and never connects to your accounts.</p></div>
+      <ul class="card connection-list">
+        <li><div><h3>Apollo</h3><p>Find decision-makers and enrich approved matches. Live embedding requires Apollo approval.</p></div><button class="button outline small" type="button" data-preview-source="apollo">Try Apollo sample</button></li>
+        <li><div><h3>Lusha</h3><p>Reveal business contacts and buying signals. Live embedding requires Lusha permission.</p></div><button class="button outline small" type="button" data-preview-source="lusha">Try Lusha sample</button></li>
+        <li><div><h3>LinkedIn Sales Navigator</h3><p>Verify roles manually in the pilot. An API connection requires partner access.</p></div><a class="button outline small" href="https://learn.microsoft.com/en-us/linkedin/sales/">API access</a></li>
+        <li><div><h3>Floworks</h3><p>Another outbound sales agent. Evaluate a CRM handoff with Floworks before building a connector.</p></div><a class="button outline small" href="https://www.floworks.ai/product/alisha">View Alisha</a></li>
+      </ul>
+      <p class="footnote">Planned live connections start with a business inbox, calendar, and Google Sheets.</p>
     </section>
 
     <section id="credits" class="shell section credits" aria-labelledby="credits-heading">

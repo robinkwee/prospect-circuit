@@ -27,6 +27,7 @@ function inputs() {
     market: el("market").value,
     role: el("role").value,
     offer: el("offer").value,
+    contactSource: el("source").value,
   });
 }
 
@@ -39,6 +40,7 @@ function showLead(lead) {
     node("p", `${lead.role} · ${lead.channel} · ${lead.fit}% sample fit`, "detail-meta"),
     node("p", lead.signal + " " + lead.source + ".", "detail-evidence"),
     node("p", `Sample route: ${lead.contact}`, "detail-meta"),
+    node("p", `Simulated data source: ${lead.contactSource}`, "detail-meta"),
     node("h3", lead.channel === "Call" ? "Call brief" : "Email draft"),
   );
   if (lead.channel === "Email") content.append(node("p", lead.subject, "detail-meta"));
@@ -133,15 +135,28 @@ el("segment").addEventListener("change", (event) => {
   el("offer").value = preset.offer;
   el("role").value = preset.role;
 });
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+function runPreview() {
   try {
     const result = inputs();
-    if (result) render(result, `Sample buyers · ${result[0].market}`, "Sample buyers ready");
+    if (result) render(result, `Sample buyers · ${result[0].market}`, `Data source: ${result[0].contactSource}`);
+    return Boolean(result);
   } catch (error) {
     status.textContent = error.message;
+    return false;
   }
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  runPreview();
 });
+for (const button of document.querySelectorAll("[data-preview-source]")) {
+  button.addEventListener("click", () => {
+    el("source").value = button.dataset.previewSource;
+    el("demo").scrollIntoView();
+    if (runPreview()) flowAction.focus({ preventScroll: true });
+  });
+}
 el("copy-draft").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(activeDraft);

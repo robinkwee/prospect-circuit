@@ -32,6 +32,11 @@ export const segments = {
 };
 
 export const packs = { 25: 499, 100: 1490, 300: 3990 };
+export const sampleSources = {
+  website: "Company websites",
+  apollo: "Apollo preview",
+  lusha: "Lusha preview",
+};
 
 export const stages = {
   draft: { label: "Draft ready", step: 0, action: "Review outreach", note: "Check the source, buyer and first touch." },
@@ -67,10 +72,13 @@ export function buildDemo(segment, input) {
   const market = input.market.trim();
   const offer = input.offer.trim();
   if (!role || !market || !offer) throw new Error("Fill in the market, decision-maker, and offer.");
+  const sourceKey = input.contactSource ?? "website";
+  if (!Object.hasOwn(sampleSources, sourceKey)) throw new Error("Choose a sample data source.");
+  const contactSource = sampleSources[sourceKey];
 
   const responses = ["interested", "optedOut", "noReply"];
   return preset.leads.map((lead, index) => ({
-    ...lead, role, market,
+    ...lead, role, market, contactSource,
     stage: "draft",
     sampleResponse: responses[index],
     subject: "A question about your follow-up workflow",
@@ -94,7 +102,7 @@ function csvCell(value) {
 }
 
 export function toCsv(leads) {
-  const fields = ["Company", "Buyer role", "Market", "Channel", "Sample contact", "Fit", "Fit signal", "Sample source", "Outreach draft", "Sample stage", "Qualified meeting attended"];
-  const rows = leads.map((lead) => [lead.company, lead.role, lead.market, lead.channel, lead.contact, lead.fit, lead.signal, lead.source, lead.draft, stages[lead.stage].label, lead.stage === "qualified" ? "Yes" : "No"]);
+  const fields = ["Company", "Buyer role", "Market", "Channel", "Sample contact", "Fit", "Fit signal", "Sample source", "Simulated data provider", "Outreach draft", "Sample stage", "Qualified meeting attended"];
+  const rows = leads.map((lead) => [lead.company, lead.role, lead.market, lead.channel, lead.contact, lead.fit, lead.signal, lead.source, lead.contactSource, lead.draft, stages[lead.stage].label, lead.stage === "qualified" ? "Yes" : "No"]);
   return [fields, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
 }
