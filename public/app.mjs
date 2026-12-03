@@ -1,4 +1,4 @@
-import { advanceLead, buildDemo, packs, segments, spendCredits, stages, toCsv } from "./demo-data.mjs";
+import { advanceLead, buildDemo, freeTokens, packs, segments, spendCredits, stages, toCsv } from "./demo-data.mjs";
 
 const el = (id) => document.getElementById(id);
 const form = el("campaign-form");
@@ -10,7 +10,7 @@ const flowAction = el("flow-action");
 const flowSteps = document.querySelectorAll(".flow-steps li");
 const redstarPilot = location.pathname.replace(/\/$/, "") === "/redstar";
 let wallet = { signedIn: false, credits: 0 };
-let pack = 25;
+let pack = 100;
 let activeDraft = "";
 let leads = [];
 let selectedId = "";
@@ -114,17 +114,17 @@ function advanceSelected() {
 }
 
 function showWallet(message = "") {
-  el("balance").textContent = `${wallet.credits} test credits`;
+  el("balance").textContent = `${wallet.credits} test tokens`;
   el("mock-sign-in").hidden = wallet.signedIn;
   el("mock-top-up").hidden = !wallet.signedIn;
   el("mock-run").hidden = !wallet.signedIn;
   el("mock-run").disabled = wallet.credits < 3;
-  el("mock-top-up").textContent = `Add ${pack} test credits`;
+  el("mock-top-up").textContent = `Add ${pack} test tokens`;
   el("workspace-link").textContent = wallet.signedIn ? "Demo workspace" : "Sign in";
-  el("wallet-status").textContent = message || (wallet.signedIn && wallet.credits < 3 ? "This sample batch needs 3 test credits." : "");
+  el("wallet-status").textContent = message || (wallet.signedIn && wallet.credits < 3 ? "This sample batch needs 3 test tokens." : "");
 }
 
-function openWallet(choice = 25) {
+function openWallet(choice = 100) {
   pack = choice;
   showWallet();
   workspace.showModal();
@@ -196,13 +196,14 @@ for (const button of document.querySelectorAll("[data-pack]")) {
   });
 }
 el("mock-sign-in").addEventListener("click", () => {
-  wallet = { ...wallet, signedIn: true };
-  showWallet("You are in the demo workspace. Add test credits to run a batch.");
-  el("mock-top-up").focus();
+  if (wallet.signedIn) return;
+  wallet = { signedIn: true, credits: freeTokens };
+  showWallet("Your demo workspace starts with 10 free test tokens.");
+  el("mock-run").focus();
 });
 el("mock-top-up").addEventListener("click", () => {
   wallet = { ...wallet, credits: wallet.credits + pack };
-  showWallet(`${pack} test credits added. No charge.`);
+  showWallet(`${pack} test tokens added. No charge.`);
   el("mock-run").focus();
 });
 el("mock-run").addEventListener("click", () => {
@@ -216,7 +217,7 @@ el("mock-run").addEventListener("click", () => {
     wallet = spendCredits(wallet, result.length);
     showWallet();
     workspace.close();
-    render(result, `Sample buyers · ${result[0].market}`, `Sample buyers ready · ${wallet.credits} test credits left`);
+    render(result, `Sample buyers · ${result[0].market}`, `Sample buyers ready · ${wallet.credits} test tokens left`);
     el("demo").scrollIntoView();
     el("export").focus({ preventScroll: true });
   } catch (error) {

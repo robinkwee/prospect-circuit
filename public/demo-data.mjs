@@ -43,11 +43,13 @@ export const segments = {
   },
 };
 
-export const packs = { 25: 499, 100: 1490, 300: 3990 };
+export const freeTokens = 10;
+export const packs = { 100: 2990, 300: 7990, 1000: 24900 };
 export const sampleSources = {
   website: "Company websites",
   apollo: "Apollo preview",
   lusha: "Lusha preview",
+  hunter: "Hunter preview",
 };
 
 export const stages = {

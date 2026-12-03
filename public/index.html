@@ -11,7 +11,7 @@
 <body>
   <header class="shell nav">
     <a class="brand" href="#home" aria-label="ProspectCircuit home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>ProspectCircuit</a>
-    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#connections">Connections</a><a href="#credits">Credits</a></nav>
+    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#connections">Connections</a><a href="#credits">Tokens</a></nav>
     <button class="button outline" id="workspace-link" type="button">Sign in</button>
   </header>
 
@@ -44,7 +44,7 @@
           <label for="segment">Industry</label><select id="segment" name="segment"><option value="hvac">HVAC service businesses</option><option value="pest">Pest control businesses</option><option value="agency">B2B agencies</option></select>
           <label for="market">Target market</label><input id="market" name="market" value="Metro Manila" maxlength="60" required>
           <label for="role">Target decision-maker</label><input id="role" name="role" value="Operations Manager" maxlength="70" required>
-          <label for="source">Sample data source</label><select id="source" name="source"><option value="website">Company websites</option><option value="apollo">Apollo preview</option><option value="lusha">Lusha preview</option></select>
+          <label for="source">Sample data source</label><select id="source" name="source"><option value="website">Company websites</option><option value="apollo">Apollo preview</option><option value="hunter">Hunter preview</option><option value="lusha">Lusha preview</option></select>
           <label for="offer">Meeting offer</label><textarea id="offer" name="offer" rows="3" maxlength="220" required>Free 15-minute Leak Audit to find one follow-up gap and a first fix.</textarea>
           <button class="button primary full" type="submit">Run demo campaign</button>
         </form>
@@ -82,6 +82,7 @@
       <div class="section-heading"><h2 id="connections-heading">Connections</h2><p>The public demo uses sample data and never connects to your accounts.</p></div>
       <ul class="card connection-list">
         <li><div><h3>Apollo</h3><p>Find decision-makers and enrich approved matches. Live embedding requires Apollo approval.</p></div><button class="button outline small" type="button" data-preview-source="apollo">Try Apollo sample</button></li>
+        <li><div><h3>Hunter</h3><p>Verify work emails and fill missing email matches.</p></div><button class="button outline small" type="button" data-preview-source="hunter">Try Hunter sample</button></li>
         <li><div><h3>Lusha</h3><p>Reveal business contacts and buying signals. Live embedding requires Lusha permission.</p></div><button class="button outline small" type="button" data-preview-source="lusha">Try Lusha sample</button></li>
         <li><div><h3>LinkedIn Sales Navigator</h3><p>Verify roles manually in the pilot. An API connection requires partner access.</p></div><a class="button outline small" href="https://learn.microsoft.com/en-us/linkedin/sales/">API access</a></li>
         <li><div><h3>Floworks</h3><p>Another outbound sales agent. Evaluate a CRM handoff with Floworks before building a connector.</p></div><a class="button outline small" href="https://www.floworks.ai/product/alisha">View Alisha</a></li>
@@ -90,13 +91,13 @@
     </section>
 
     <section id="credits" class="shell section credits" aria-labelledby="credits-heading">
-      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true"></span> PREPAID WORKSPACE</p><h2 id="credits-heading">Top up when you need leads</h2></div><p>Live campaigns will require sign-in and a credit balance. Try that flow with sample credits.</p></div>
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true"></span> PREPAID WORKSPACE</p><h2 id="credits-heading">Top up when you need leads</h2></div><p>Get 10 free tokens once per workspace. Unlock each additional lead with one token.</p></div>
       <div class="feature-grid">
-        <article class="card feature pack"><h3>Starter</h3><p><strong>₱499</strong> for 25 credits</p><button class="button outline" type="button" data-pack="25">Preview top-up</button></article>
-        <article class="card feature pack"><h3>Growth</h3><p><strong>₱1,490</strong> for 100 credits</p><button class="button outline" type="button" data-pack="100">Preview top-up</button></article>
-        <article class="card feature pack"><h3>Scale</h3><p><strong>₱3,990</strong> for 300 credits</p><button class="button outline" type="button" data-pack="300">Preview top-up</button></article>
+        <article class="card feature pack"><h3>Starter</h3><p><strong>₱2,990</strong> for 100 tokens</p><button class="button outline" type="button" data-pack="100">Preview top-up</button></article>
+        <article class="card feature pack"><h3>Growth</h3><p><strong>₱7,990</strong> for 300 tokens</p><button class="button outline" type="button" data-pack="300">Preview top-up</button></article>
+        <article class="card feature pack"><h3>Scale</h3><p><strong>₱24,900</strong> for 1,000 tokens</p><button class="button outline" type="button" data-pack="1000">Preview top-up</button></article>
       </div>
-      <p class="footnote">Proposed pilot prices. Demo credits are fictional. The demo accepts no payments.</p>
+      <p class="footnote">Proposed pilot prices. Demo tokens are fictional. The demo accepts no payments.</p>
     </section>
   </main>
 
@@ -111,12 +112,12 @@
   <dialog id="workspace-dialog" aria-labelledby="workspace-title">
     <form method="dialog"><button class="close" aria-label="Close demo workspace">×</button></form>
     <p class="eyebrow">WORKSPACE SIMULATION</p><h2 id="workspace-title">Try the paid workflow</h2>
-    <p>No account is created and no payment is collected. The controls below use sample data and credits.</p>
-    <div class="balance" aria-live="polite"><span>Demo balance</span><strong id="balance">0 credits</strong></div>
+    <p>No account is created and no payment is collected. The controls below use sample data and tokens.</p>
+    <div class="balance" aria-live="polite"><span>Demo balance</span><strong id="balance">0 tokens</strong></div>
     <div class="dialog-actions" id="workspace-actions">
       <button class="button primary" id="mock-sign-in" type="button">Continue as demo user</button>
-      <button class="button outline" id="mock-top-up" type="button" hidden>Add 25 test credits</button>
-      <button class="button primary" id="mock-run" type="button" hidden>Run with test credits</button>
+      <button class="button outline" id="mock-top-up" type="button" hidden>Add 100 test tokens</button>
+      <button class="button primary" id="mock-run" type="button" hidden>Run with test tokens</button>
     </div>
     <p class="footnote" id="wallet-status" role="status"></p>
   </dialog>

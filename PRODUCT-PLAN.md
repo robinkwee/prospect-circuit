@@ -45,13 +45,17 @@ The Paid MVP includes campaign creation, secure sign-in, payment, sourcing, revi
 
 Test one credit per accepted, unique, contactable prospect with a sourced fit explanation and first-touch draft. A batch reserves one credit per requested result and settles only the accepted count. Release unused units for duplicates, suppressed contacts, zero matches, rejections and failed lookups. Exports and reviewing existing results use zero additional credits. A delivered lead is a prospect and creates no meeting guarantee. Keep credit costs for future channels out of the first offer until real provider costs are measured.
 
-| Proposed pack | One-time price | Effective price per credit |
-| --- | ---: | ---: |
-| Starter, 25 credits | ₱499 | ₱19.96 |
-| Growth, 100 credits | ₱1,490 | ₱14.90 |
-| Scale, 300 credits | ₱3,990 | ₱13.30 |
+Each verified workspace gets 10 trial tokens once. For a campaign targeting up to 1,000 accepted leads, show fit and locked totals, then unlock the first 10 free and each additional verified email lead for one token. Enrich in batches as the workspace unlocks leads to avoid spending on unused inventory. Keep phone reveals out of the first offer.
 
-These are testing prices. Keep purchased credits available until spent in the pilot. Show amount, currency, price per credit, and refund terms before checkout. Validate payment fees, tax handling, model, source, messaging, and review costs before turning on payment. Target a 65% contribution margin after variable costs, so the ₱13.30 pack leaves a maximum of about ₱4.65 variable cost per accepted lead. If pilots cost more, reduce expensive enrichment or adjust packs before selling. Offer managed onboarding separately if customers need help defining a profile, mailbox or qualifying criteria.
+| Proposed pack | One-time price | Price per token |
+|---|---:|---:|
+| Starter, 100 tokens | ₱2,990 | ₱29.90 |
+| Growth, 300 tokens | ₱7,990 | ₱26.63 |
+| Scale, 1,000 tokens | ₱24,900 | ₱24.90 |
+
+Planning model at ₱64/USD, assuming $0.05–$0.10 in blended data charges per candidate and 65% acceptance: roughly ₱4,925–₱9,850 for 1,000 accepted leads. This is a sensitivity estimate. Paid SaaS data rights, plan minimums, labor, messaging and payment costs are outside it. With 10 trial leads and 990 paid at the bulk rate, a 65% contribution margin allows roughly ₱8,628 total variable cost per 1,000 delivered. Test 25 accounts before committing to the rate. Track provider spend, acceptance and time per accepted lead.
+
+Start with Apollo for work email and Hunter for verification and email fallback. Apollo's standard email enrichment can charge one credit for a match, even without a usable email. Hunter's all-in-one verifier costs 0.5 credits per completed verification and finder costs one credit when an email is found. Lusha is a second-stage option for coverage gaps and phones once measured and licensed. Check applicable commercial rights before offering results in the paid product. [Apollo API pricing](https://docs.apollo.io/docs/api-pricing) · [Hunter API credits](https://help.hunter.io/en/articles/1970956-hunter-api) · [Lusha pricing](https://www.lusha.com/pricing/)
 
 ## System and permissions
 
