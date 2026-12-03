@@ -46,28 +46,39 @@ export async function runPilot(mode, candidate, keys, fetcher = fetch) {
     })));
   }
 
-  if (mode !== "lookup") throw new Error("Use check or lookup.");
+  if (mode !== "lookup" && mode !== "lookup-id") throw new Error("Use check, lookup, or lookup-id.");
   if (!keys.Apollo || !keys.Hunter) throw new Error("Both provider keys are required for lookup.");
-  const { first_name, last_name, domain } = candidate ?? {};
-  if ([first_name, last_name].some((name) => typeof name !== "string" || !name.trim() || name.length > 100) ||
+  const { first_name, last_name, domain, id } = candidate ?? {};
+  const byId = mode === "lookup-id";
+  const invalidIdentity = byId ? typeof id !== "string" || !/^[a-z0-9]{12,64}$/i.test(id) :
+    [first_name, last_name].some((name) => typeof name !== "string" || !name.trim() || name.length > 100);
+  if (invalidIdentity ||
       typeof domain !== "string" || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain)) {
     throw new Error("Use a first name, last name and lowercase company domain.");
   }
 
   const sameDomain = (email) => typeof email === "string" && /^[^@\s]+@[^@\s]+$/.test(email) && email.toLowerCase().split("@")[1] === domain;
   const { person } = await apollo("people/match", {
-    body: { first_name, last_name, domain, reveal_personal_emails: false, reveal_phone_number: false },
+    body: { ...(byId ? { id } : { first_name, last_name }), domain, reveal_personal_emails: false, reveal_phone_number: false },
   });
+  const employer = person?.organization?.primary_domain?.toLowerCase().replace(/^www\./, "");
+  if (byId && employer !== domain) return { email: null, status: "Current employer could not be confirmed." };
+  const identity = byId ? {
+    firstName: person?.first_name, lastName: person?.last_name, role: person?.title,
+  } : {};
   if (sameDomain(person?.email)) {
     const { data } = await hunter("email-verifier", { query: { email: person.email } });
     if (data?.status === "valid" && !data.disposable && !data.webmail) {
-      return { email: person.email, emailSource: "Apollo", verifiedBy: "Hunter", checkedAt: new Date().toISOString() };
+      return { ...identity, email: person.email, emailSource: "Apollo", verifiedBy: "Hunter", checkedAt: new Date().toISOString() };
     }
   }
 
-  const { data } = await hunter("email-finder", { query: { first_name, last_name, domain } });
+  const first = first_name ?? identity.firstName;
+  const last = last_name ?? identity.lastName;
+  if (!first || !last) return { email: null, status: "No usable buyer match found." };
+  const { data } = await hunter("email-finder", { query: { first_name: first, last_name: last, domain } });
   if (sameDomain(data?.email) && data.verification?.status === "valid") {
-    return { email: data.email, emailSource: "Hunter", verifiedBy: "Hunter", checkedAt: new Date().toISOString() };
+    return { ...identity, email: data.email, emailSource: "Hunter", verifiedBy: "Hunter", checkedAt: new Date().toISOString() };
   }
   return { email: null, status: "No verified address at the company domain." };
 }
@@ -78,7 +89,7 @@ async function main() {
     const file = process.env[key + "_FILE"];
     return [name, (file ? await readFile(file, "utf8") : process.env[key])?.trim()];
   })));
-  const candidate = mode === "lookup" && input ? JSON.parse(await readFile(input, "utf8")) : undefined;
+  const candidate = mode !== "check" && input ? JSON.parse(await readFile(input, "utf8")) : undefined;
   const result = await runPilot(mode, candidate, keys);
   process.stdout.write(JSON.stringify(result, null, 2) + "\n");
   if (mode === "check" && Object.values(result).some((status) => status !== "authenticated")) process.exitCode = 1;

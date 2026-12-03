@@ -1,0 +1,21 @@
+{
+  "name": "prospect-circuit",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node workspace/server.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robinkwee/prospect-circuit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/robinkwee/prospect-circuit/issues"
+  },
+  "homepage": "https://github.com/robinkwee/prospect-circuit#readme",
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "nodemailer": "^10.6.3"
+  },
+  "private": true
+}

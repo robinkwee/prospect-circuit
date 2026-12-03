@@ -30,3 +30,41 @@ Start with a role-confirmed candidate from the CRM-cleared account list.
 A lookup can consume provider credits and prints a business email only when
 Hunter reports it valid at that company domain. Keep inputs and output private.
 The public demo uses fictional data, has no provider endpoint, and collects no payment.
+
+## PeopleDrivenAI workspace
+
+Run on a trusted machine with Node 22:
+
+```sh
+npm ci
+npm start
+```
+
+Open `http://127.0.0.1:4175`. This is a private, single-operator workspace.
+The server binds only to loopback. Use SSH forwarding for remote access.
+SQLite persists leads and suppression in `.workspace/` by default. Set
+`PC_DATA_DIR` to store data outside the checkout.
+
+The PeopleDrivenAI profile targets Metro Manila HVAC and pest-control operators
+with commercial clients, multiple crews, or recurring service. Start with the
+owner or general manager. Operations and service managers can own the first
+workflow fix. The worksheet starts with 25 company-sourced research records.
+
+1. Set `APOLLO_API_KEY` and `HUNTER_API_KEY` from authorized accounts.
+2. Check connections. Use **Find next 100 candidates** for a page of up to 100
+   Metro Manila organizations. Review source evidence before outreach. Apollo
+   company search can consume credits even if all records are duplicates.
+3. Choose a buyer title or enter a known buyer, then request email verification.
+   Provider verification can consume credits. Keep names and email addresses
+   in the private workspace. The 1,000-account goal depends on actual coverage.
+4. Review and approve each draft. Open it in the intended Google mailbox and
+   confirm delivery in the workspace after sending. For single-message SMTP
+   sending, set `PC_SMTP_HOST`, `PC_SMTP_PORT`, `PC_SMTP_USER` and
+   `PC_SMTP_PASSWORD`. Default sender is `robin@peopledrivenai.org`.
+   Set `PC_SENDER_EMAIL` and `PC_SENDER_NAME` for another approved sender.
+   Check the mailbox or provider receipt before retrying any uncertain send.
+5. Suppress accounts that opt out. Keep qualified attended audits as the
+   campaign outcome rather than treating a draft or email as a booked call.
+
+The public Vercel demo is served from `public/`. Live workspace routes and
+runtime data are outside that directory.

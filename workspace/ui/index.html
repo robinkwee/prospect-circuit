@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PeopleDrivenAI · ProspectCircuit</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="top"><strong>ProspectCircuit</strong><span>PeopleDrivenAI workspace</span></header>
+  <main>
+    <section class="intro">
+      <div><p class="label">Lead campaign</p><h1>Metro Manila Leak Audit</h1><p>Find HVAC and pest-control operators with quotes, site visits, and recurring service to manage.</p></div>
+      <div class="progress"><strong id="pipeline">—</strong><span>accounts researched</span><small id="verified"></small></div>
+    </section>
+    <section class="overview" aria-label="Campaign setup">
+      <article><h2>Ideal customer</h2><p>Prioritize operators with commercial clients, multiple crews, or documented maintenance plans. Start with owners and general managers. Use operations and service leaders when they own the workflow.</p><p id="roles" class="muted"></p></article>
+      <article><h2>Data connections</h2><p id="provider-state">Check Apollo and Hunter for live sourcing and email verification.</p><div class="actions"><button id="check">Check connections</button><label class="sr" for="discover-vertical">Industry to source</label><select id="discover-vertical"><option value="hvac">HVAC</option><option value="pest">Pest control</option></select><button id="discover" class="primary">Find next 100 candidates</button></div></article>
+    </section>
+    <section class="workbench" aria-label="Lead review">
+      <div class="list">
+        <h2>Accounts</h2>
+        <label for="search">Find an account</label><input type="search" id="search" placeholder="Company or domain">
+        <label for="filter">Filter by status</label><select id="filter"><option value="">All accounts</option><option value="research">Research</option><option value="approved">Approved</option><option value="sent">Sent</option><option value="suppressed">Suppressed</option><option value="uncertain">Delivery uncertain</option></select>
+        <p id="message" role="status" aria-live="polite"></p>
+        <ul id="accounts"></ul>
+      </div>
+      <article id="editor" class="editor" hidden>
+        <div class="editor-head"><div><h2 id="company"></h2><p id="meta"></p></div><a id="source" target="_blank" rel="noopener noreferrer">Open evidence</a></div>
+        <form id="lead-form">
+          <fieldset><legend>Buyer and evidence</legend>
+            <div class="fields">
+              <label>First name<input name="firstName" maxlength="80"></label>
+              <label>Last name<input name="lastName" maxlength="80"></label>
+              <label>Buyer title<input name="role" list="buyer-roles" maxlength="100"><datalist id="buyer-roles"></datalist></label>
+              <label>Business email<input name="email" type="email" maxlength="254"></label>
+            </div>
+            <small id="email-source"></small>
+            <div class="actions"><button type="button" data-action="find-buyer">Find buyer by title</button><button type="button" data-action="verify">Verify named buyer</button></div>
+            <label>Evidence URL<input name="sourceUrl" type="url"></label>
+            <label>What their website says<textarea name="observation" rows="2" maxlength="700"></textarea></label>
+            <label>Discovery question<input name="question" maxlength="400"></label>
+          </fieldset>
+          <fieldset><legend>Outreach draft</legend>
+            <button type="button" data-action="draft">Generate email</button>
+            <label>Subject<input name="subject" maxlength="160"></label>
+            <label>Message<textarea name="body" rows="11" maxlength="4000"></textarea></label>
+            <label class="review"><input type="checkbox" name="reviewed"> I reviewed the evidence, recipient, contact permission, and wording.</label>
+          </fieldset>
+          <div class="actions">
+            <button type="button" class="primary" data-action="approve">Save approval</button>
+            <a id="gmail" href="#" target="_blank" rel="noopener noreferrer" hidden>Open approved draft in Gmail</a>
+            <button type="button" data-action="record-send" hidden>Record Gmail send</button>
+            <button type="button" class="primary" data-action="send" hidden>Send approved email</button>
+            <button type="button" data-action="suppress">Suppress account</button>
+          </div>
+          <p id="editor-status" role="status"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
