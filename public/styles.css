@@ -64,6 +64,7 @@ h3{font-size:1.3rem;font-weight:800}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:15px}
 .metric{padding:9px 11px;border:1px solid #e3eafa;background:#f7f9ff;border-radius:10px;color:#4f5d77;font-size:.81rem}
 .metric strong{display:block;color:#1d2d61;font-size:1.25rem;line-height:1.2}
+.results{min-width:0}
 .table-scroll{overflow:auto}
 table{width:100%;border-collapse:collapse;text-align:left;font-size:.86rem;min-width:480px}
 th{padding:.63rem .48rem;border-bottom:1px solid #dbe4f7;font-size:.79rem;color:#465775;font-weight:800;white-space:nowrap}
@@ -88,6 +89,6 @@ dialog h2{font-size:1.85rem;margin-right:24px}
 .draft{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);background:#f4f7ff;padding:13px;border-radius:8px}
 .dialog-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1rem}
 .balance{display:flex;justify-content:space-between;padding:12px 15px;background:var(--soft);border-radius:8px;gap:.75rem}
-@media(max-width:860px){.shell{width:calc(100% - 36px)}.hero{gap:2rem;padding-block:45px 34px}.hero-card{padding:18px}.demo-grid{grid-template-columns:1fr}.config{max-width:none}nav{gap:1rem}}
-@media(max-width:620px){.shell{width:calc(100% - 28px)}.nav{min-height:64px}.nav nav{display:none}.hero,.feature-grid{grid-template-columns:1fr}.hero{padding-block:38px 18px}.hero-card{max-width:440px}.section-heading{display:block}.section-heading p:last-child:not(.eyebrow){margin-top:.65rem}.config,.results,.feature{padding:16px}.footer{font-size:.88rem}}
+@media(max-width:860px){.shell{width:calc(100% - 36px)}.hero{gap:2rem;padding-block:45px 34px}.hero-card{padding:18px}.demo-grid{grid-template-columns:minmax(0,1fr)}.config{max-width:none}nav{gap:1rem}}
+@media(max-width:620px){.shell{width:calc(100% - 28px)}.nav{min-height:64px}.nav nav{display:none}.hero,.feature-grid{grid-template-columns:minmax(0,1fr)}.hero{padding-block:38px 18px}.hero-card{max-width:440px}.section-heading{display:block}.section-heading p:last-child:not(.eyebrow){margin-top:.65rem}.config,.results,.feature{padding:16px}.footer{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
