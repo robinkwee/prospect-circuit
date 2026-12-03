@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try ProspectCircuit, an automated lead generation and sales agent for small B2B teams.">
+  <meta name="theme-color" content="#f5f7ff">
+  <link rel="stylesheet" href="./styles.css">
+  <title>ProspectCircuit · Automated lead generation</title>
+</head>
+<body>
+  <header class="shell nav">
+    <a class="brand" href="#home" aria-label="ProspectCircuit home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>ProspectCircuit</a>
+    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#workflow">How it works</a><a href="#credits">Credits</a></nav>
+    <button class="button outline" id="workspace-link" type="button">Sign in</button>
+  </header>
+
+  <main id="home">
+    <section class="hero shell" aria-labelledby="hero-heading">
+      <div>
+        <p class="eyebrow"><span></span> AUTOMATED B2B LEAD GENERATION</p>
+        <h1 id="hero-heading">Find your next<br><em>sales conversation.</em></h1>
+        <p class="lede">Describe your ideal customer. Your sales agent finds the right people, shows why they fit, and prepares the first touch.</p>
+        <a class="button primary" href="#demo">Try the live demo</a>
+        <p class="hero-note">No account or card needed for the demo.</p>
+      </div>
+      <aside class="hero-card" aria-label="Sample campaign workflow">
+        <div class="panel-title"><span class="panel-dot"></span> CAMPAIGN WORKFLOW <span class="sample-pill">Sample</span></div>
+        <ol class="circuit">
+          <li><span class="node node-a">01</span><div><strong>Target an ideal customer</strong><span>Industry, market, role and offer</span></div></li>
+          <li><span class="node node-b">02</span><div><strong>Find the right buyers</strong><span>Company fit and contact evidence</span></div></li>
+          <li><span class="node node-c">03</span><div><strong>Start the conversation</strong><span>Email drafts, call briefs and a meeting invite</span></div></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section id="demo" class="shell section" aria-labelledby="demo-heading">
+      <div class="section-heading"><div><p class="eyebrow"><span></span> INTERACTIVE DEMO</p><h2 id="demo-heading">Run a sample campaign</h2></div><p>Explore fictional leads and see the outreach your sales agent would prepare.</p></div>
+      <div class="demo-grid">
+        <form class="card config" id="campaign-form">
+          <h3>Customer profile</h3>
+          <label for="segment">Industry</label><select id="segment" name="segment"><option value="hvac">HVAC service businesses</option><option value="pest">Pest control businesses</option><option value="agency">B2B agencies</option></select>
+          <label for="market">Target market</label><input id="market" name="market" value="Metro Manila" maxlength="60" required>
+          <label for="role">Decision-maker</label><input id="role" name="role" value="Operations Manager" maxlength="70" required>
+          <label for="offer">Meeting offer</label><textarea id="offer" name="offer" rows="3" maxlength="220" required>Free 15-minute Leak Audit to find one follow-up gap and a first fix.</textarea>
+          <button class="button primary full" type="submit">Run demo campaign</button>
+        </form>
+        <div class="card results">
+          <div class="results-top">
+            <div><div class="status-chip" id="run-status" role="status">Sample results ready</div><h3 id="results-heading">Sample buyers</h3></div>
+            <button type="button" class="button outline small" id="export">Export CSV</button>
+          </div>
+          <div id="metrics" class="metrics" aria-label="Sample campaign counts"></div>
+          <div class="table-scroll"><table aria-describedby="table-note">
+            <thead><tr><th scope="col">Company</th><th scope="col">Buyer role</th><th scope="col">Channel</th><th scope="col">Fit</th><th scope="col">Review</th></tr></thead>
+            <tbody id="lead-rows"></tbody>
+          </table></div>
+          <p class="footnote" id="table-note">Sample companies, routes, and scores are fictional. No messages go out.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="shell section" aria-labelledby="workflow-heading">
+      <div class="section-heading"><div><p class="eyebrow"><span></span> WORKFLOW</p><h2 id="workflow-heading">From profile to meeting</h2></div></div>
+      <div class="feature-grid">
+        <article class="card feature"><span class="feature-label">Research</span><h3>See why a buyer fits</h3><p>Review the company signal, decision-maker, contact route and their sources.</p></article>
+        <article class="card feature"><span class="feature-label">Outreach</span><h3>Start with a relevant offer</h3><p>Review a first-touch email or call brief and hand off the buyer list to your team.</p></article>
+        <article class="card feature"><span class="feature-label">Meetings</span><h3>Measure who shows up</h3><p>Track replies, booked meetings, attendance and qualification.</p></article>
+      </div>
+    </section>
+
+    <section id="credits" class="shell section credits" aria-labelledby="credits-heading">
+      <div class="section-heading"><div><p class="eyebrow"><span></span> PREPAID WORKSPACE</p><h2 id="credits-heading">Top up when you need leads</h2></div><p>Live campaigns will require sign-in and a credit balance. Try that flow with sample credits.</p></div>
+      <div class="feature-grid">
+        <article class="card feature pack"><h3>Starter</h3><p><strong>₱499</strong> for 25 credits</p><button class="button outline" type="button" data-pack="25">Preview top-up</button></article>
+        <article class="card feature pack"><h3>Growth</h3><p><strong>₱1,490</strong> for 100 credits</p><button class="button outline" type="button" data-pack="100">Preview top-up</button></article>
+        <article class="card feature pack"><h3>Scale</h3><p><strong>₱3,990</strong> for 300 credits</p><button class="button outline" type="button" data-pack="300">Preview top-up</button></article>
+      </div>
+      <p class="footnote">Proposed pilot prices. Demo credits are fictional. The demo accepts no payments.</p>
+    </section>
+  </main>
+
+  <footer class="shell footer"><a class="brand" href="#home">ProspectCircuit</a><a href="https://github.com/robinkwee/prospect-circuit">View on GitHub</a></footer>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" aria-label="Close prospect details">×</button></form>
+    <p class="eyebrow">SAMPLE PROSPECT</p><h2 id="detail-title"></h2><div id="detail-content"></div>
+    <div class="dialog-actions"><button class="button outline" id="copy-draft" type="button">Copy draft</button><span id="copy-state" role="status"></span></div>
+  </dialog>
+
+  <dialog id="workspace-dialog" aria-labelledby="workspace-title">
+    <form method="dialog"><button class="close" aria-label="Close demo workspace">×</button></form>
+    <p class="eyebrow">WORKSPACE SIMULATION</p><h2 id="workspace-title">Try the paid workflow</h2>
+    <p>No account is created and no payment is collected. The controls below use sample data and credits.</p>
+    <div class="balance" aria-live="polite"><span>Demo balance</span><strong id="balance">0 credits</strong></div>
+    <div class="dialog-actions" id="workspace-actions">
+      <button class="button primary" id="mock-sign-in" type="button">Continue as demo user</button>
+      <button class="button outline" id="mock-top-up" type="button" hidden>Add 25 test credits</button>
+      <button class="button primary" id="mock-run" type="button" hidden>Run with test credits</button>
+    </div>
+    <p class="footnote" id="wallet-status" role="status"></p>
+  </dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
