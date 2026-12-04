@@ -22,7 +22,13 @@ async function apollo(path, params, key) {
     method: "POST", redirect: "error", signal: AbortSignal.timeout(20_000),
     headers: { "X-API-KEY": key, "Content-Type": "application/json" },
   });
-  if (!response.ok) throw new Error("Apollo returned HTTP " + response.status + ".");
+  if (!response.ok) {
+    const error = response.status === 403 ? await response.json().catch(() => null) : null;
+    if (error?.error_code === "API_INACCESSIBLE") {
+      throw new Error("Apollo does not include this search in your plan. Import an account CSV instead.");
+    }
+    throw new Error("Apollo returned HTTP " + response.status + ".");
+  }
   return response.json();
 }
 

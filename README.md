@@ -68,3 +68,21 @@ workflow fix. The worksheet starts with 25 company-sourced research records.
 
 The public Vercel demo is served from `public/`. Live workspace routes and
 runtime data are outside that directory.
+
+### Managed SDR pilot
+
+Open [the 60-day agency pilot plan](AGENCY-PILOT.md) for the offer, pricing
+assumptions, qualification rules, and rollout. **Import accounts from CSV**
+accepts Company Name and Website or Domain, plus optional Company Phone.
+Imports enter research, and matching domains keep their previous records.
+
+After a first touch is recorded as sent, use **Meeting outcomes** to log
+positive replies, bookings, attendance, no-shows, and qualified attendance.
+The scorecard shows unique accounts that reached each milestone. A direct
+booking can advance without an email reply. The evidence note and qualification
+checks are saved in the private database.
+
+Optional: set `AI_GATEWAY_API_KEY` in the private service environment to
+enable **Polish opening with AI**. It sends the company name, public
+observation and discovery question to AI Gateway. The personalized opening
+goes through normal review. The evidence-based draft works without a key.

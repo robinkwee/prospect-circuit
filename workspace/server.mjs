@@ -6,6 +6,8 @@ import { pathToFileURL } from "node:url";
 import { parse } from "csv-parse/sync";
 import nodemailer from "nodemailer";
 import { campaign, makeDraft } from "./campaign.mjs";
+import { availableOutcomes, pipelineStages, recordOutcome, summarize } from "./operations.mjs";
+import { draftOpening } from "./ai-drafts.mjs";
 import { checkProviders, findBuyer, findCompanies, loadKeys, verifyBuyer } from "./providers.mjs";
 
 const here = import.meta.dirname;
@@ -59,6 +61,8 @@ export function createWorkspace({
   lookup = verifyBuyer,
   discover = findCompanies,
   providerCheck = checkProviders,
+  aiKey = process.env.AI_GATEWAY_API_KEY,
+  aiDraft = draftOpening,
 } = {}) {
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(join(directory, "leads.sqlite"));
@@ -194,10 +198,66 @@ export function createWorkspace({
     }
   }
 
+  function importAccounts({ csv, vertical }) {
+    if (!Object.hasOwn(campaign.verticals, vertical)) throw problem("Choose a campaign vertical.");
+    if (typeof csv !== "string" || !csv.trim()) throw problem("Choose a CSV file.");
+    let rows;
+    try {
+      rows = parse(csv, { bom: true, skip_empty_lines: true, trim: true, columns: (headers) =>
+        headers.map((name) => name.toLowerCase().replace(/[^a-z0-9]/g, "")),
+      });
+    } catch {
+      throw problem("The CSV could not be read. Check its headers and column counts.");
+    }
+    if (!rows.length) throw problem("The CSV has no account rows.");
+    if (rows.length > 1000) throw problem("Upload at most 1,000 rows at a time.");
+    const fields = Object.keys(rows[0]);
+    if (!["companyname", "company", "organization"].some((name) => fields.includes(name)) ||
+        !["website", "companywebsite", "domain", "orgkey"].some((name) => fields.includes(name))) {
+      throw problem("The CSV needs Company Name and Website or Domain columns.");
+    }
+
+    const result = { added: 0, duplicate: 0, skipped: 0 };
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      for (const row of rows) {
+        const company = clean(row.companyname || row.company || row.organization, 150);
+        const website = clean(row.website || row.companywebsite || row.domain || row.orgkey, 500);
+        const sourceUrl = website && sourceLink(/^https?:\/\//i.test(website) ? website.replace(/^http:/i, "https:") : "https://" + website);
+        const domain = sourceUrl ? domainOf(new URL(sourceUrl).hostname) : "";
+        if (!company || !domainPattern.test(domain)) {
+          result.skipped += 1;
+          continue;
+        }
+        const companyPhone = clean(row.companyphone || row.phone, 60);
+        const market = clean(row.market || row.companycity, 80) || "Metro Manila";
+        if (add({ company, domain, vertical, sourceUrl, market, companyPhone,
+          source: "Account CSV", status: "research" })) result.added += 1;
+        else result.duplicate += 1;
+      }
+      db.exec("COMMIT");
+      return result;
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+  }
+
   const routes = {
     async "GET /api/workspace"() {
       const leads = db.prepare("SELECT data FROM leads ORDER BY score DESC, company").all().map((row) => JSON.parse(row.data));
-      return { leads, campaign, sender, senderEmail, smtp: Boolean(mailer) };
+      return {
+        leads: leads.map((lead) => ({ ...lead, availableOutcomes: availableOutcomes(lead) })),
+        campaign, pipelineStages, metrics: summarize(leads), sender, senderEmail, smtp: Boolean(mailer), aiDrafts: Boolean(aiKey),
+      };
+    },
+    async "POST /api/import"(data) { return importAccounts(data); },
+    async "POST /api/outcome"(data) {
+      const lead = get(domainOf(data.domain));
+      if (!lead) throw problem("Account not found.", 404);
+      const updated = recordOutcome(lead, data);
+      if (updated.error) throw problem(updated.error);
+      return save(updated);
     },
     async "POST /api/connections"() { return providerCheck(keys); },
     async "POST /api/discover"(data) {
@@ -234,7 +294,22 @@ export function createWorkspace({
       const observation = clean(data.observation ?? lead.observation, 700);
       const question = clean(data.question ?? lead.question, 400);
       if (!observation || !question) throw problem("Add a sourced observation and a discovery question.");
-      return makeDraft({ ...lead, firstName: clean(data.firstName ?? lead.firstName, 80), observation, question }, sender);
+      const useAI = data.useAI === true;
+      if (useAI && !aiKey) throw problem("AI drafting needs an AI Gateway connection.", 503);
+      if (useAI && !sourceLink(data.sourceUrl ?? lead.sourceUrl)) throw problem("Add the public evidence link first.");
+      let opening = observation;
+      if (useAI) {
+        if (active.has("ai-draft")) throw problem("An AI draft is already in progress.", 409);
+        active.add("ai-draft");
+        try {
+          opening = await aiDraft({ company: lead.company, observation, question }, aiKey);
+        } catch {
+          throw problem("AI drafting is unavailable. Generate the evidence-based draft instead.", 502);
+        } finally {
+          active.delete("ai-draft");
+        }
+      }
+      return makeDraft({ ...lead, firstName: clean(data.firstName ?? lead.firstName, 80), observation: opening, question }, sender);
     },
   };
 

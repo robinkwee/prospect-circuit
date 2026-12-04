@@ -8,7 +8,7 @@
   <script type="module" src="/app.mjs"></script>
 </head>
 <body>
-  <header class="top"><strong>ProspectCircuit</strong><span>PeopleDrivenAI workspace</span></header>
+  <header class="top"><strong>ProspectCircuit</strong><span>PeopleDrivenAI · SDR workspace</span></header>
   <main>
     <section class="intro">
       <div><p class="label">Lead campaign</p><h1>Metro Manila Leak Audit</h1><p>Find HVAC and pest-control operators with quotes, site visits, and recurring service to manage.</p></div>
@@ -18,9 +18,34 @@
       <article><h2>Ideal customer</h2><p>Prioritize operators with commercial clients, multiple crews, or documented maintenance plans. Start with owners and general managers. Use operations and service leaders when they own the workflow.</p><p id="roles" class="muted"></p></article>
       <article><h2>Data connections</h2><p id="provider-state">Check Apollo and Hunter for live sourcing and email verification.</p><div class="actions"><button id="check">Check connections</button><label class="sr" for="discover-vertical">Industry to source</label><select id="discover-vertical"><option value="hvac">HVAC</option><option value="pest">Pest control</option></select><button id="discover" class="primary">Find next 100 candidates</button></div></article>
     </section>
+    <section class="scorecard" aria-labelledby="scorecard-title">
+      <div class="editor-head"><h2 id="scorecard-title">Campaign scorecard</h2><span class="muted">Unique accounts per milestone</span></div>
+      <div class="score-grid">
+        <div><span>Sent</span><strong id="metric-sent">—</strong></div>
+        <div><span>Positive replies</span><strong id="metric-replied">—</strong></div>
+        <div><span>Booked</span><strong id="metric-booked">—</strong></div>
+        <div><span>Held</span><strong id="metric-held">—</strong></div>
+        <div class="primary-metric"><span>Qualified held</span><strong id="metric-qualified">—</strong></div>
+      </div>
+      <div class="score-table">
+        <table aria-label="Outcomes by industry">
+          <thead><tr><th scope="col">Industry</th><th scope="col">Accounts</th><th scope="col">Sent</th><th scope="col">Positive</th><th scope="col">Booked</th><th scope="col">Held</th><th scope="col">Qualified held</th></tr></thead>
+          <tbody id="cohort-scores"></tbody>
+        </table>
+      </div>
+    </section>
     <section class="workbench" aria-label="Lead review">
       <div class="list">
         <h2>Accounts</h2>
+        <details class="import">
+          <summary>Import accounts from CSV</summary>
+          <form id="import-form">
+            <label>Industry<select name="vertical"><option value="hvac">HVAC</option><option value="pest">Pest control</option></select></label>
+            <label>Account CSV<input type="file" name="csv" accept=".csv,text/csv" required></label>
+            <small>Include Company Name and Website or Domain. Company Phone is optional.</small>
+            <button type="submit">Import for review</button>
+          </form>
+        </details>
         <label for="search">Find an account</label><input type="search" id="search" placeholder="Company or domain">
         <label for="filter">Filter by status</label><select id="filter"><option value="">All accounts</option><option value="research">Research</option><option value="approved">Approved</option><option value="sent">Sent</option><option value="suppressed">Suppressed</option><option value="uncertain">Delivery uncertain</option></select>
         <p id="message" role="status" aria-live="polite"></p>
@@ -36,14 +61,17 @@
               <label>Buyer title<input name="role" list="buyer-roles" maxlength="100"><datalist id="buyer-roles"></datalist></label>
               <label>Business email<input name="email" type="email" maxlength="254"></label>
             </div>
-            <small id="email-source"></small>
+            <small id="email-source"></small><p id="company-phone" class="muted" hidden></p>
             <div class="actions"><button type="button" data-action="find-buyer">Find buyer by title</button><button type="button" data-action="verify">Verify named buyer</button></div>
             <label>Evidence URL<input name="sourceUrl" type="url"></label>
             <label>What their website says<textarea name="observation" rows="2" maxlength="700"></textarea></label>
             <label>Discovery question<input name="question" maxlength="400"></label>
           </fieldset>
           <fieldset><legend>Outreach draft</legend>
-            <button type="button" data-action="draft">Generate email</button>
+            <div class="actions">
+              <button type="button" data-action="draft">Generate email</button>
+              <button type="button" data-action="ai-draft" hidden>Polish opening with AI</button>
+            </div>
             <label>Subject<input name="subject" maxlength="160"></label>
             <label>Message<textarea name="body" rows="11" maxlength="4000"></textarea></label>
             <label class="review"><input type="checkbox" name="reviewed"> I reviewed the evidence, recipient, contact permission, and wording.</label>
@@ -57,6 +85,24 @@
           </div>
           <p id="editor-status" role="status"></p>
         </form>
+        <section id="outcome" aria-labelledby="outcome-title" hidden>
+          <h3 id="outcome-title">Meeting outcomes</h3>
+          <p id="current-outcome"></p>
+          <form id="outcome-form">
+            <fieldset><legend>Record an outcome</legend>
+              <label>Next stage<select name="stage" required></select></label>
+              <label id="meeting-field" hidden>Meeting date (Manila)<input name="meetingDate" type="date"></label>
+              <label>Evidence note<textarea name="notes" rows="2" maxlength="1000" required></textarea></label>
+              <div id="qualification" hidden>
+                <label class="review"><input type="checkbox" name="companyFit"> Company matches the agreed profile</label>
+                <label class="review"><input type="checkbox" name="decisionMaker"> Attendee can decide or directly sponsor the next step</label>
+                <label class="review"><input type="checkbox" name="confirmedProblem"> Attendee confirmed a relevant problem</label>
+              </div>
+            </fieldset>
+            <button class="primary" type="submit">Save outcome</button>
+          </form>
+          <p id="outcome-status" role="status"></p>
+        </section>
       </article>
     </section>
   </main>
