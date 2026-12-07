@@ -8,7 +8,7 @@ const workspace = el("workspace-dialog");
 const status = el("run-status");
 const flowAction = el("flow-action");
 const flowSteps = document.querySelectorAll(".flow-steps li");
-const redstarPilot = location.pathname.replace(/\/$/, "") === "/redstar";
+const redstarPilot = el("segment").value === "redstar";
 let wallet = { signedIn: false, credits: 0 };
 let pack = 100;
 let activeDraft = "";
@@ -70,6 +70,9 @@ function renderJourney() {
   el("flow-note").textContent = lead.stage === "qualified" && lead.qualificationNote ? lead.qualificationNote : stage.note;
   flowAction.hidden = !stage.action;
   flowAction.textContent = stage.action ?? "";
+  if (redstarPilot && lead.stage === "draft") {
+    flowAction.textContent = lead.channel === "Call" ? "Review sample call brief" : "Review sample email";
+  }
   el("review-draft").hidden = lead.stage === "draft";
   flowSteps.forEach((step, index) => {
     step.classList.toggle("step-done", index < stage.step);
@@ -80,7 +83,7 @@ function renderJourney() {
   const counts = [
     [leads.filter((entry) => entry.stage !== "draft").length, "Contacted"],
     [leads.filter((entry) => stages[entry.stage].step === 3).length, "Meetings booked"],
-    [leads.filter((entry) => entry.stage === "qualified").length, "Qualified attended"],
+    [leads.filter((entry) => entry.stage === "qualified").length, "Qualified meetings held"],
   ];
   el("metrics").replaceChildren(...counts.map(([count, label]) => {
     const metric = node("div", "", "metric");
@@ -199,54 +202,44 @@ el("export").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   status.textContent = "Sample CSV downloaded";
 });
-el("workspace-link").addEventListener("click", () => openWallet());
-for (const button of document.querySelectorAll("[data-pack]")) {
-  button.addEventListener("click", () => {
-    const choice = Number(button.dataset.pack);
-    if (choice in packs) openWallet(choice);
-  });
-}
-el("mock-sign-in").addEventListener("click", () => {
-  if (wallet.signedIn) return;
-  wallet = { signedIn: true, credits: freeTokens };
-  showWallet("Your demo workspace starts with 10 free test tokens.");
-  el("mock-run").focus();
-});
-el("mock-top-up").addEventListener("click", () => {
-  wallet = { ...wallet, credits: wallet.credits + pack };
-  showWallet(`${pack} test tokens added. No charge.`);
-  el("mock-run").focus();
-});
-el("mock-run").addEventListener("click", () => {
-  try {
-    const result = inputs();
-    if (!result) {
-      workspace.close();
-      form.reportValidity();
-      return;
-    }
-    wallet = spendCredits(wallet, result.length);
-    showWallet();
-    workspace.close();
-    render(result, `Sample buyers · ${result[0].market}`, `Sample buyers ready · ${wallet.credits} test tokens left`);
-    el("demo").scrollIntoView();
-    el("export").focus({ preventScroll: true });
-  } catch (error) {
-    showWallet(error.message);
+if (workspace) {
+  el("workspace-link").addEventListener("click", () => openWallet());
+  for (const button of document.querySelectorAll("[data-pack]")) {
+    button.addEventListener("click", () => {
+      const choice = Number(button.dataset.pack);
+      if (choice in packs) openWallet(choice);
+    });
   }
-});
-if (redstarPilot) {
-  document.title = "ProspectCircuit · Proposed Redstar pilot";
-  el("hero-category").textContent = "PROPOSED PILOT FOR REDSTAR ASIA SOLUTIONS";
-  el("hero-emphasis").textContent = "BeatRoute opportunity.";
-  el("hero-copy").textContent = "Find Philippine FMCG manufacturers and distributors with field sales teams, then turn relevant outreach into qualified discovery meetings.";
-  el("hero-cta").textContent = "Try the BeatRoute campaign";
-  el("redstar-source").hidden = false;
-  el("pilot-scope").hidden = false;
-  el("demo-heading").textContent = "BeatRoute sample campaign";
-  el("demo-intro").textContent = "Target sales and distribution leaders. Try a first touch, reply, and qualified discovery meeting.";
-  el("segment").replaceChildren(new Option("FMCG manufacturers and distributors", "redstar"));
+  el("mock-sign-in").addEventListener("click", () => {
+    if (wallet.signedIn) return;
+    wallet = { signedIn: true, credits: freeTokens };
+    showWallet("Your demo workspace starts with 10 free test tokens.");
+    el("mock-run").focus();
+  });
+  el("mock-top-up").addEventListener("click", () => {
+    wallet = { ...wallet, credits: wallet.credits + pack };
+    showWallet(`${pack} test tokens added. No charge.`);
+    el("mock-run").focus();
+  });
+  el("mock-run").addEventListener("click", () => {
+    try {
+      const result = inputs();
+      if (!result) {
+        workspace.close();
+        form.reportValidity();
+        return;
+      }
+      wallet = spendCredits(wallet, result.length);
+      showWallet();
+      workspace.close();
+      render(result, `Sample buyers · ${result[0].market}`, `Sample buyers ready · ${wallet.credits} test tokens left`);
+      el("demo").scrollIntoView();
+      el("export").focus({ preventScroll: true });
+    } catch (error) {
+      showWallet(error.message);
+    }
+  });
 }
 
 applyPreset(el("segment").value);
-render(inputs(), "Sample buyers", "Sample results ready");
+render(inputs(), "Sample buyers", redstarPilot ? "Simulated campaign" : "Sample results ready");

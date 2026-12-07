@@ -3,7 +3,7 @@
   "framework": null,
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/redstar", "destination": "/index.html" }
+    { "source": "/redstar", "destination": "/redstar.html" }
   ],
   "headers": [
     {

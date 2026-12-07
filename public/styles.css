@@ -49,7 +49,6 @@ h1 em{font-style:normal;color:#2b4bc8}
 .section{padding-block:32px 46px;scroll-margin-top:15px}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:1.1rem;margin-bottom:24px}
 .section-heading p:last-child:not(.eyebrow){max-width:345px;margin:0;color:var(--muted)}
-.pilot-scope{margin:0 0 1rem;padding:.7rem .9rem;background:var(--soft);border-radius:9px;color:#294176}
 h2{font-size:clamp(1.85rem,3.8vw,2.8rem);font-weight:800}
 h3{font-size:1.3rem;font-weight:800}
 .demo-grid{display:grid;grid-template-columns:minmax(245px,.75fr) minmax(0,1.85fr);gap:18px;align-items:start}
@@ -125,3 +124,28 @@ dialog h2{font-size:1.85rem;margin-right:24px}
   .results-top{flex-wrap:wrap}
   .connection-list li{align-items:flex-start;flex-direction:column;gap:.65rem;padding:13px 16px}
 }
+
+.redstar-pilot .hero{gap:clamp(1.5rem,5vw,4rem);padding-block:54px 40px}
+.redstar-pilot h1{font-size:clamp(2.8rem,5.6vw,5rem)}
+.redstar-pilot .hero-card h2{font-size:1.65rem}
+.pilot-links{display:flex;flex-wrap:wrap;gap:.55rem}
+.pilot-summary{margin:.65rem 0 0}
+.pilot-summary div{padding:.6rem 0;border-bottom:1px solid #455475}
+.pilot-summary div:last-child{border:0}
+.pilot-summary dt{font-weight:750}
+.pilot-summary dd{margin:.2rem 0 0;color:#d5dffa;font-size:.9rem}
+.pilot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pilot-demo-grid{grid-template-columns:minmax(0,1.85fr) minmax(220px,.75fr)}
+.pilot-config summary{padding:1rem 1.2rem;cursor:pointer;font-weight:750;color:#213c99}
+.pilot-config .config{padding-top:0}
+.pilot-decision{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;padding:clamp(1rem,4vw,2.2rem)}
+.pilot-decision ol{padding-left:1.3rem}
+.pilot-decision li+li{margin-top:.45rem}
+.pilot-decision p{color:var(--muted)}
+.pilot-qualification{background:var(--soft);border-radius:12px;padding:1.2rem;align-self:start}
+.pilot-qualification p:last-child{margin-bottom:0}
+@media(max-width:860px){
+  .redstar-pilot .hero,.pilot-demo-grid,.pilot-decision{grid-template-columns:minmax(0,1fr)}
+  .redstar-pilot .hero{padding-block:36px 24px}
+}
+@media(max-width:620px){.pilot-grid{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PeopleDrivenAI’s proposed 25-account outbound pilot for Redstar Asia Solutions and BeatRoute.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f7ff">
+  <link rel="stylesheet" href="/styles.css">
+  <title>BeatRoute outbound pilot · PeopleDrivenAI for Redstar</title>
+</head>
+<body class="redstar-pilot">
+  <header class="shell nav">
+    <a class="brand" href="#home">PeopleDrivenAI</a>
+    <nav aria-label="Pilot navigation">
+      <a href="#pilot">Pilot scope</a><a href="#demo">Walkthrough</a><a href="#decisions">Decisions for the call</a>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="hero shell" aria-labelledby="hero-heading">
+      <div>
+        <p class="eyebrow">Prepared for Redstar Asia Solutions</p>
+        <h1 id="hero-heading">A focused outbound pilot for <em>BeatRoute</em></h1>
+        <p class="lede">PeopleDrivenAI proposes to research 25 Philippine FMCG manufacturers and distributors, then help Redstar book qualified discovery meetings.</p>
+        <div class="pilot-links">
+          <a class="button primary" href="#demo">Try the sample walkthrough</a>
+          <a class="button outline" href="#decisions">Decisions for the call</a>
+        </div>
+        <p class="hero-note">Pilot proposal · The walkthrough uses fictional accounts.</p>
+      </div>
+      <aside class="hero-card" aria-label="Pilot at a glance">
+        <h2>What Redstar gets</h2>
+        <dl class="pilot-summary">
+          <div><dt>25 net-new accounts</dt><dd>Decision-maker roles, fit evidence, and exclusions checked before outreach.</dd></div>
+          <div><dt>Redstar approves outreach</dt><dd>Review targets and copy. PeopleDrivenAI manages replies and hands booked meetings to your sales owner.</dd></div>
+          <div><dt>Qualified meetings held</dt><dd>The weekly scorecard shows approved accounts, positive replies, bookings, and qualified attendance.</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="pilot" class="shell section" aria-labelledby="pilot-heading">
+      <div class="section-heading"><h2 id="pilot-heading">Who we’ll contact and why</h2><p>Start with field sales and distribution teams that serve multiple retail outlets.</p></div>
+      <div class="pilot-grid">
+        <article class="card feature"><h3>Accounts</h3><p>Philippine FMCG manufacturers and distributors. Look for public evidence of regional distributors, field-sales hiring, or a retail network.</p></article>
+        <article class="card feature"><h3>Buyers</h3><p>Head of Sales Operations or Route-to-Market Director. Start with the General Manager at smaller distributors.</p></article>
+        <article class="card feature"><h3>Meeting offer</h3><p>A 20-minute workflow review with Redstar covering outlet visits, distributor orders, and one process to examine.</p></article>
+      </div>
+    </section>
+
+    <section id="demo" class="shell section" aria-labelledby="demo-heading">
+      <div class="section-heading"><h2 id="demo-heading">Follow one buyer to a qualified meeting</h2><p>Start with Amihan Food Brands. Review the sample email, approve the simulated send, and follow the reply through qualification.</p></div>
+      <div class="demo-grid pilot-demo-grid">
+        <div class="card results">
+          <div class="results-top">
+            <div><div class="status-chip" id="run-status" role="status">Simulated campaign</div><h3 id="results-heading">Sample buyers</h3></div>
+            <button type="button" class="button outline small" id="export">Export CSV</button>
+          </div>
+          <div id="metrics" class="metrics" aria-label="Sample campaign counts"></div>
+          <section class="lead-flow" aria-labelledby="flow-company">
+            <ol class="flow-steps" aria-label="Buyer journey">
+              <li>Review</li><li>Outreach</li><li>Response</li><li>Meeting</li>
+            </ol>
+            <div class="flow-body">
+              <div class="flow-summary" aria-live="polite" aria-atomic="true">
+                <h4 id="flow-company" tabindex="-1"></h4>
+                <p id="flow-note"></p>
+              </div>
+              <div class="flow-actions">
+                <button class="link-button" type="button" id="review-draft" hidden>View draft</button>
+                <button class="button primary small" type="button" id="flow-action">Review sample email</button>
+              </div>
+            </div>
+          </section>
+          <div class="table-scroll"><table aria-describedby="table-note">
+            <thead><tr><th scope="col">Company</th><th scope="col">Buyer role</th><th scope="col">Channel</th><th scope="col">Fit</th><th scope="col">Stage</th></tr></thead>
+            <tbody id="lead-rows"></tbody>
+          </table></div>
+          <p class="footnote" id="table-note">Try another fictional account to see an opt-out or no reply.</p>
+        </div>
+        <details class="card pilot-config">
+          <summary>Adjust the sample buyer profile</summary>
+          <form class="config" id="campaign-form">
+            <label for="segment">Industry</label><select id="segment" name="segment"><option value="redstar">FMCG manufacturers and distributors</option></select>
+            <label for="market">Target market</label><input id="market" name="market" value="Philippines" maxlength="60" required>
+            <fieldset class="role-list">
+              <legend>Target decision-makers</legend>
+              <div id="recommended-roles"></div>
+              <label for="role">Add a role (optional)</label><input id="role" name="role" maxlength="70">
+            </fieldset>
+            <label for="source">Sample data source</label><select id="source" name="source"><option value="website">Company websites</option><option value="apollo">Apollo preview</option><option value="hunter">Hunter preview</option><option value="lusha">Lusha preview</option></select>
+            <label for="offer">Meeting offer</label><textarea id="offer" name="offer" rows="3" maxlength="220" required>20-minute sales and distribution workflow review with Redstar.</textarea>
+            <button class="button primary full" type="submit">Update sample campaign</button>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section id="decisions" class="shell section" aria-labelledby="decisions-heading">
+      <div class="card pilot-decision">
+        <div>
+          <h2 id="decisions-heading">What we need from Redstar</h2>
+          <ol>
+            <li>Choose the first segment and buyer titles.</li>
+            <li>Share existing customers and open deals to exclude.</li>
+            <li>Name the outreach approver and the sales owner who will take the meetings.</li>
+          </ol>
+          <p>Once agreed, PeopleDrivenAI prepares the 25-account list for review.</p>
+        </div>
+        <aside class="pilot-qualification">
+          <h3>What counts as qualified</h3>
+          <p>The account fits the agreed profile, a buyer or sponsor attends, and they confirm a relevant distribution problem.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>PeopleDrivenAI · Redstar pilot proposal</span><a href="https://redstar.com.ph/beatroute/">Redstar’s BeatRoute offering</a></footer>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" aria-label="Close prospect details">×</button></form>
+    <p class="eyebrow">SAMPLE PROSPECT</p><h2 id="detail-title"></h2><div id="detail-content"></div>
+    <div class="dialog-actions"><button class="button primary" id="approve-outreach" type="button">Approve simulated send</button><button class="button outline" id="copy-draft" type="button">Copy draft</button><span id="copy-state" role="status"></span></div>
+  </dialog>
+
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>
